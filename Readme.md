@@ -95,6 +95,17 @@ In the `Seed groups` and `Full region groups` columns (columns 3 and 4), subgrou
 
 :white_check_mark: View [summary](./domains/Readme.md) with the number of families observed in each group.
 
+### Taxonomic levels and lowest common ancestor
+
+The [taxonomic_levels.txt](./domains/taxonomic_levels.txt) file is a tab-separated file based on the full region hits that lists for each family:
+
+- `Taxa` = number of distinct lineages where the family is found
+- `LCA` = lowest common ancestor, the most specific taxon shared by all lineages (`cellular organisms` or `root` if the lineages span several domains, `NA` if there are no hits)
+- the number of lineages within _Archaea_, _Bacteria_, _Eukaryota_, _Fungi_, _Metazoa_, _Chordata_, and _Viridiplantae_, as well as within the Ensembl divisions (for example, `EnsemblMetazoa` is _Metazoa_ excluding _Chordata_ and `EnsemblProtists` is _Eukaryota_ excluding _Fungi_, _Metazoa_, and _Viridiplantae_)
+- `LCA_<level>` = lowest common ancestor of the lineages within each level (or `outside <level>` if there are none)
+
+The counts and the LCA are based on the lineages stored in the Rfam database, which stop at the genus level in most cases and do not include every NCBI taxonomy rank, so the LCA can be less specific than the one computed using the full NCBI taxonomy.
+
 ## The human file
 
 `human.csv` lists the Rfam families found in the human genome, for annotating human sequences (`human.clanin` is its clan file). A family is included if at least one of its significant full region hits, or at least one of its seed sequences, is on a human sequence (NCBI taxid 9606), and it is in `metazoa.csv`. In Rfam 15.1 this gives 1,079 families: 1,076 with significant hits in the human genome (all of them on the chromosomes or the mitochondrial genome) and 3 human RNAs that are in their seed but have no significant hit (IRES_APC, mir-1224 and mir-297). Two families whose human seed sequence comes from a virus integrated in a human sequence are left out with `GROUP_EXCLUDE` (VA, [RF00102](http://rfam.org/family/RF00102), adenovirus; HIV_PBS, [RF00375](http://rfam.org/family/RF00375), HIV-1). The requirement to be in `metazoa.csv` leaves out one family, the archaeal LSU rRNA ([RF02540](http://rfam.org/family/RF02540)), whose five human hits are nuclear copies of part of the mitochondrial LSU rRNA gene; the mitochondrial LSU rRNA itself is found by the bacterial LSU rRNA model ([RF02541](http://rfam.org/family/RF02541)), which is in `metazoa.csv`. The rule is defined for any species in `SPECIES` in `rfam-taxonomy.py`, so files for other species can be added the same way.
@@ -224,6 +235,7 @@ pushed to GitHub.
     python rfam-taxonomy.py
 
     # this will generate both .csv and .clanin files for each group
+    # as well as domains/taxonomic_levels.txt
     # clan information is retrieved directly from the Rfam database
 
     # to see additional options:

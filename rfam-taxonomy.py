@@ -17,11 +17,12 @@ import csv
 import re
 import click
 
-from scripts.rfam_db import get_rfam_families, get_taxonomy_info, get_clan_membership
+from scripts.rfam_db import get_rfam_families, get_taxonomy_info, get_clan_membership, get_species_counts
 
 
 DATA_SEED_PATH = 'data-seed'
 DATA_FULL_REGION_PATH = 'data-full-region'
+DATA_SPECIES_PATH = 'data-species'  # gene counts for species files (see SPECIES)
 OUTPUT_DIR = 'domains'  # where output files are written; set with --out-dir
 
 # Domains (top-level biological domains)
@@ -192,6 +193,47 @@ GROUP_EXCLUDE = {
     'Alveolata': [
         'RF00254', # mir-16: animal miRNA; alveolate hits are weak (best E-value 0.02), near the GA threshold
     ],
+    # Plant families with no animal seed sequence, whose animal hits are all within 15 bits of GA.
+    # The hits are scattered across unrelated animals; several are in plant-feeding insects (plant
+    # DNA in the assembly). Rfam E-values are not a useful test here: a hit just over a high GA can
+    # have a very small E-value.
+    'Metazoa': [
+        'RF00318', # snoZ175: plant C/D box snoRNA; animal hit is weak (45.0 bits, GA 43.0)
+        'RF00704', # MIR397: plant miRNA; animal hits are weak (best 58.1 bits, GA 55.0)
+        'RF00721', # MIR475: plant miRNA; animal hits are weak (best 75.7 bits, GA 70.0)
+        'RF00779', # MIR474: plant miRNA; animal hits are weak (best 57.6 bits, GA 48.0)
+        'RF00782', # MIR480: plant miRNA; animal hits are weak (best 43.5 bits, GA 35.0)
+        'RF00845', # MIR158: plant miRNA; animal hits are weak (best 68.0 bits, GA 67.0)
+        'RF02721', # sca_ncR26: plant scaRNA; animal hits are weak (best 42.5 bits, GA 37.0)
+        'RF03496', # MIR2086: plant miRNA; animal hit is weak (52.6 bits, GA 50.0)
+        'RF03631', # MIR3440: plant miRNA; animal hits are weak (best 105.4 bits, GA 105.0)
+        'RF03657', # MIR6145: plant miRNA; animal hits are weak (best 56.5 bits, GA 53.4)
+        'RF03744', # MIR3704: plant miRNA; animal hit is weak (68.0 bits, GA 60.0)
+        'RF03777', # MIR533: plant miRNA; animal hits are weak (best 82.5 bits, GA 80.0)
+        'RF03951', # MIR7725: plant miRNA; animal hits are weak (best 85.6 bits, GA 77.0)
+        'RF03976', # MIR898: plant miRNA; animal hits are weak (best 78.3 bits, GA 75.0)
+        'RF04119', # MIR1858: plant miRNA; animal hits are weak (best 138.1 bits, GA 137.0)
+        'RF04151', # MIR4387: plant miRNA; animal hits are weak (best 87.3 bits, GA 84.0)
+        'RF04203', # MIR1144: plant miRNA; animal hit is weak (93.0 bits, GA 90.0)
+        'RF04241', # mir-5014: plant miRNA; animal hits are weak (best 102.7 bits, GA 101.0)
+        'RF04244', # MIR169_6: plant miRNA; animal hits are weak (best 62.7 bits, GA 54.0)
+        'RF04343', # Plastid-psbA-2: plastid cis-regulatory element; animal hits are weak (best 69.9 bits, GA 55.8)
+    ],
+    'Human': [
+        'RF00102', # VA: adenovirus RNA; its human seed sequence is from an integrated adenovirus
+        'RF00375', # HIV_PBS: HIV-1 RNA; its human seed sequence is from an HIV-1 integration site
+    ],
+}
+
+# Species files: the families found in one species, for annotating its genome. A family is in a species
+# file if at least one of its significant full region hits, or one of its seed sequences, is on a sequence
+# from the species (`ncbi_id`, not counting its subspecies or other descendants), and it is in the file of
+# the group the species belongs to (`parent`), which keeps out families whose seed has no sequence from that
+# group. GROUP_INCLUDE and GROUP_EXCLUDE apply to species files too. Species files have extra columns: the
+# numbers of hits and seed sequences from the species and, if DATA_SPECIES_PATH has a file
+# <species>-gene-counts.csv (e.g. made by scripts/human_gene_counts.py), the columns in that file.
+SPECIES = {
+    'Human': {'ncbi_id': 9606, 'parent': 'Metazoa'},
 }
 
 
@@ -658,10 +700,66 @@ def write_output_files(data, cutoff, full_threshold=SUBGROUP_THRESHOLD,
         if missing:
             raise ValueError(f"Families in {subgroup} but not in its parent {parent}: {sorted(missing)}")
 
+    species_counts = write_species_files(data, header, group_families, data_families, groups)
+
     print("Done generating CSV files")
     write_lineage_counts(data, family_taxa, group_taxa_count)
     print_curation_report(data_families, family_taxa, group_taxa_count,
-                          {line[0]: line[4] for line in data})
+                          {line[0]: line[4] for line in data}, species_counts)
+
+
+def write_species_files(data, header, group_families, data_families, groups=None):
+    """
+    Write a file for each species in SPECIES (see the comment there). data_families and group_families
+    are the families the rules include in each group file, without and with the hand-curated lists;
+    the species' families are added to both. Returns the hit and seed counts for each species.
+    """
+    species_counts = {}
+    for species, info in SPECIES.items():
+        counts = get_species_counts(info['ncbi_id'])
+        species_counts[species] = counts
+        gene_counts_header, gene_counts = [], {}
+        gene_counts_file = os.path.join(DATA_SPECIES_PATH, '{}-gene-counts.csv'.format(species.lower()))
+        if os.path.exists(gene_counts_file):
+            with open(gene_counts_file) as f:
+                reader = csv.reader(f)
+                gene_counts_header = next(reader)[1:]
+                gene_counts = {row[0]: row[1:] for row in reader}
+        data_families[species] = set()
+        group_families[species] = set()
+        rows = []
+        missing = []
+        for line in data:
+            rfam_acc = line[0]
+            hits, seeds = counts.get(rfam_acc, (0, 0))
+            by_rules = (hits > 0 or seeds > 0) and rfam_acc in group_families[info['parent']]
+            if by_rules:
+                data_families[species].add(rfam_acc)
+            include = by_rules or rfam_acc in GROUP_INCLUDE.get(species, ())
+            if rfam_acc in GROUP_EXCLUDE.get(species, ()):
+                include = False
+            if not include:
+                continue
+            group_families[species].add(rfam_acc)
+            if rfam_acc in gene_counts:
+                extra = gene_counts[rfam_acc]
+            elif hits == 0:
+                extra = [0] * len(gene_counts_header)
+            else:  # hits not in the gene counts file: leave the columns empty
+                extra = [''] * len(gene_counts_header)
+                missing.append(rfam_acc)
+            rows.append(line + [hits, seeds] + extra)
+        if gene_counts_header and missing:
+            print(f"  Warning: {len(missing)} families with {species} hits are not in {gene_counts_file} "
+                  f"(e.g. {', '.join(missing[:5])}); it may be out of date")
+        if groups is None or species in groups:
+            filename = os.path.join(OUTPUT_DIR, '{}.csv'.format(species.lower()))
+            with open(filename, 'w') as f_out:
+                csvwriter = csv.writer(f_out)
+                csvwriter.writerow(header + [f'{species} hits', f'{species} seed sequences'] + gene_counts_header)
+                csvwriter.writerows(rows)
+            print(f"  Created {filename}")
+    return species_counts
 
 
 def check_curated_lists(rfam_accs):
@@ -671,7 +769,7 @@ def check_curated_lists(rfam_accs):
     """
     for name, curated in (('GROUP_INCLUDE', GROUP_INCLUDE), ('GROUP_EXCLUDE', GROUP_EXCLUDE)):
         for group, accs in curated.items():
-            if group not in ALL_GROUPS:
+            if group not in ALL_GROUPS and group not in SPECIES:
                 raise ValueError(f"{name}: unknown group '{group}'")
             unknown = sorted(set(accs) - set(rfam_accs))
             if unknown:
@@ -699,20 +797,25 @@ def write_lineage_counts(data, family_taxa, group_taxa_count):
     print("  Created {}".format(os.path.join(OUTPUT_DIR, 'lineage-counts.csv')))
 
 
-def print_curation_report(data_families, family_taxa, group_taxa_count, rfam_ids):
+def print_curation_report(data_families, family_taxa, group_taxa_count, rfam_ids, species_counts):
     """
     Report whether each GROUP_INCLUDE and GROUP_EXCLUDE entry is still needed: an entry is
     redundant if the other rules (WHITELIST and the data rules) already make the same decision.
-    The number and share of the group's taxa with full region hits are shown, so large changes
-    between releases stand out.
+    The number and share of the group's taxa with full region hits are shown (for a species, its numbers
+    of hits and seed sequences), so large changes between releases stand out.
     """
     print("Hand-curated group lists (GROUP_INCLUDE / GROUP_EXCLUDE):")
     for name, curated, needed_if in (('include', GROUP_INCLUDE, False), ('exclude', GROUP_EXCLUDE, True)):
         for group, accs in curated.items():
             for rfam_acc in accs:
                 by_data = rfam_acc in data_families[group]
-                n = len(family_taxa[rfam_acc].get(group, ()))
                 status = 'needed' if by_data == needed_if else 'redundant, can be removed'
+                if group in SPECIES:
+                    hits, seeds = species_counts[group].get(rfam_acc, (0, 0))
+                    print(f"  {name} {rfam_acc} ({rfam_ids[rfam_acc]}) {group}: {hits} hits, "
+                          f"{seeds} seed sequences; {status}")
+                    continue
+                n = len(family_taxa[rfam_acc].get(group, ()))
                 print(f"  {name} {rfam_acc} ({rfam_ids[rfam_acc]}) {group}: hits in {n} of {group_taxa_count[group]} taxa "
                       f"({n * 100.0 / group_taxa_count[group]:.1f}%); {status}")
 
@@ -790,7 +893,7 @@ def generate_clanin_files(groups=None):
     clan_data = get_clan_membership()
     
     print("Generating group-specific clanin files...")
-    for domain in ALL_GROUPS:
+    for domain in ALL_GROUPS + list(SPECIES):
         if domain == 'Other' or (groups is not None and domain not in groups):
             continue
         
@@ -854,8 +957,8 @@ def generate_clanin_files(groups=None):
 @click.option('--out-dir', required=False, default=OUTPUT_DIR, type=click.Path(file_okay=False),
               help=f'Directory for the output files, created if needed (default {OUTPUT_DIR})')
 @click.option('--groups', required=False, default=None,
-              help='Comma-separated groups whose .csv and .clanin files to write, e.g. '
-                   'Viridiplantae,Metazoa (default: all). all-domains.csv and lineage-counts.csv '
+              help='Comma-separated groups or species whose .csv and .clanin files to write, e.g. '
+                   'Viridiplantae,Metazoa,Human (default: all). all-domains.csv and lineage-counts.csv '
                    'are always written; the summary (Readme.md) is written only for all groups')
 def main(precompute_seed, precompute_full, cutoff, full_threshold, presence_threshold,
          presence_min_taxa, seed_threshold, parent_seed_threshold, out_dir, groups):
@@ -863,7 +966,8 @@ def main(precompute_seed, precompute_full, cutoff, full_threshold, presence_thre
     OUTPUT_DIR = out_dir
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     if groups is not None:
-        known = {group.lower().replace(' ', '-'): group for group in ALL_GROUPS if group != 'Other'}
+        known = {group.lower().replace(' ', '-'): group
+                 for group in ALL_GROUPS + list(SPECIES) if group != 'Other'}
         requested = [name.strip().lower().replace(' ', '-') for name in groups.split(',') if name.strip()]
         unknown = [name for name in requested if name not in known]
         if unknown or not requested:

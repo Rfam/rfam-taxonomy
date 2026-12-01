@@ -102,3 +102,60 @@ def get_clan_membership():
     finally:
         connection.close()
     return clan_data
+
+
+def get_species_counts(ncbi_id):
+    """
+    Return the number of significant full region hits and of seed sequences for each family
+    on sequences from one NCBI taxon (the taxid itself, not its descendants).
+
+    Example: {'RF00026': (1497, 1), 'RF00001': (395, 1), ...}
+    """
+    counts = {}
+    connection = get_connection()
+    try:
+        with connection.cursor() as cursor:
+            for i, sql in enumerate(["""
+                SELECT t1.rfam_acc, count(*) AS count
+                FROM full_region t1, rfamseq t2
+                WHERE t1.rfamseq_acc = t2.rfamseq_acc
+                AND is_significant = 1
+                AND t2.ncbi_id = %s
+                GROUP BY t1.rfam_acc
+                """, """
+                SELECT t1.rfam_acc, count(*) AS count
+                FROM seed_region t1, rfamseq t2
+                WHERE t1.rfamseq_acc = t2.rfamseq_acc
+                AND t2.ncbi_id = %s
+                GROUP BY t1.rfam_acc
+                """]):
+                cursor.execute(sql, (ncbi_id,))
+                for result in cursor.fetchall():
+                    pair = counts.setdefault(result['rfam_acc'], [0, 0])
+                    pair[i] = result['count']
+    finally:
+        connection.close()
+    return {rfam_acc: tuple(pair) for rfam_acc, pair in counts.items()}
+
+
+def get_species_hits(ncbi_id):
+    """
+    Return the significant full region hits on sequences from one NCBI taxon, as a list of
+    (rfam_acc, rfamseq_acc, seq_start, seq_end, bit_score); seq_start > seq_end for hits on the
+    reverse strand.
+    """
+    connection = get_connection()
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT t1.rfam_acc, t1.rfamseq_acc, t1.seq_start, t1.seq_end, t1.bit_score
+                FROM full_region t1, rfamseq t2
+                WHERE t1.rfamseq_acc = t2.rfamseq_acc
+                AND is_significant = 1
+                AND t2.ncbi_id = %s
+                ORDER BY t1.rfam_acc, t1.rfamseq_acc, t1.seq_start
+                """, (ncbi_id,))
+            return [(r['rfam_acc'], r['rfamseq_acc'], int(r['seq_start']), int(r['seq_end']),
+                     float(r['bit_score'])) for r in cursor.fetchall()]
+    finally:
+        connection.close()

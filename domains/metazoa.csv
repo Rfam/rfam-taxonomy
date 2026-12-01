@@ -156,7 +156,6 @@ RF00291,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF00293,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",snoM1,Small nucleolar RNA snoM1,Gene; snRNA; snoRNA; HACA-box;
 RF00302,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",SNORA65,Small nucleolar RNA SNORA65,Gene; snRNA; snoRNA; HACA-box;
 RF00309,Eukaryota,"Eukaryota (100.00%), Eukaryota:Fungi (39.13%), Eukaryota:Viridiplantae (39.13%), Eukaryota:Metazoa (21.74%)","Eukaryota (100.00%), Eukaryota:Metazoa (48.11%), Eukaryota:Viridiplantae (22.29%), Eukaryota:Fungi (22.18%), Eukaryota:Alveolata (5.51%), Eukaryota:Stramenopiles (1.81%)",snosnR60_Z15,Small nucleolar RNA snR60/Z15/Z230/Z193/J17,Gene; snRNA; snoRNA; CD-box;
-RF00318,Eukaryota+Viridiplantae,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (92.86%), Eukaryota:Metazoa (7.14%)",snoZ175,Small nucleolar RNA Z175,Gene; snRNA; snoRNA; CD-box;
 RF00319,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (98.53%), Eukaryota:Viridiplantae (1.37%)",SNORA23,Small nucleolar RNA SNORA23,Gene; snRNA; snoRNA; HACA-box;
 RF00322,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (99.81%), Eukaryota:Viridiplantae (0.19%)",SNORA31,Small nucleolar RNA SNORA31,Gene; snRNA; snoRNA; HACA-box;
 RF00324,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",snoMBII-202,Small nucleolar RNA MBII-202,Gene; snRNA; snoRNA; CD-box;
@@ -378,7 +377,6 @@ RF00700,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF00701,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-126,mir-126 microRNA precursor family,Gene; miRNA;
 RF00702,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-182,mir-182 microRNA precursor family,Gene; miRNA;
 RF00703,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-139,mir-139 microRNA precursor family,Gene; miRNA;
-RF00704,Eukaryota+Viridiplantae,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (94.76%), Eukaryota:Metazoa (5.04%)",MIR397,MIR397 microRNA precursor family,Gene; miRNA;
 RF00705,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-202,mir-202 microRNA precursor family,Gene; miRNA;
 RF00706,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-263,mir-263 microRNA precursor family,Gene; miRNA;
 RF00707,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-197,mir-197 microRNA precursor family,Gene; miRNA;
@@ -394,7 +392,6 @@ RF00717,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF00718,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-431,mir-431 microRNA precursor family,Gene; miRNA;
 RF00719,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-326,mir-326 microRNA precursor family,Gene; miRNA;
 RF00720,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-317,mir-317 microRNA precursor family,Gene; miRNA;
-RF00721,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (86.84%), Eukaryota:Metazoa (13.16%)",MIR475,MIR475 microRNA precursor family,Gene; miRNA;
 RF00722,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-451,mir-451 microRNA precursor family,Gene; miRNA;
 RF00723,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-448,mir-448 microRNA precursor family,Gene; miRNA;
 RF00724,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-282,mir-282 microRNA precursor family,Gene; miRNA;
@@ -446,9 +443,7 @@ RF00774,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF00775,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-432,mir-432 microRNA precursor family,Gene; miRNA;
 RF00776,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-540,mir-540 microRNA precursor family,Gene; miRNA;
 RF00777,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (95.20%), Eukaryota:Viridiplantae (4.80%)",mir-541,mir-541 microRNA precursor family,Gene; miRNA;
-RF00779,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (84.06%), Eukaryota:Metazoa (15.94%)",MIR474,MIR474 microRNA precursor family,Gene; miRNA;
 RF00781,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-505,mir-505 microRNA precursor family,Gene; miRNA;
-RF00782,Eukaryota+Viridiplantae,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (99.90%), Eukaryota:Viridiplantae (94.10%), Eukaryota:Metazoa (5.67%), Eukaryota:Alveolata (0.13%), Bacteria (0.10%), Bacteria:Proteobacteria (0.03%), Bacteria:Firmicutes (0.03%), Bacteria:Bacteroidetes (0.03%)",MIR480,MIR480 microRNA precursor family,Gene; miRNA;
 RF00783,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (99.22%), Eukaryota:Viridiplantae (0.78%)",mir-484,mir-484 microRNA precursor family,Gene; miRNA;
 RF00784,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-486,mir-486 microRNA precursor family,Gene; miRNA;
 RF00785,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-90,mir-90 microRNA precursor family,Gene; miRNA;
@@ -509,7 +504,6 @@ RF00840,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF00841,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-384,mir-384 microRNA precursor family,Gene; miRNA;
 RF00843,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-228,mir-228 microRNA precursor family,Gene; miRNA;
 RF00844,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-67,mir-67 microRNA precursor family,Gene; miRNA;
-RF00845,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (81.48%), Eukaryota:Metazoa (18.52%)",MIR158,MIR158 microRNA precursor family,Gene; miRNA;
 RF00846,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-64,mir-64 microRNA precursor family,Gene; miRNA;
 RF00847,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-62,mir-62 microRNA precursor family,Gene; miRNA;
 RF00848,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-61,mir-61 microRNA precursor family,Gene; miRNA;
@@ -1133,7 +1127,6 @@ RF02669,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF02670,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",scaDm46E3,small Cajal body-specific RNA Dm46E3,Gene; snRNA; snoRNA; scaRNA;
 RF02684,unclassified sequences/Mixed,"unclassified sequences (98.14%), Bacteria (1.40%), Bacteria:Firmicutes (1.40%), Eukaryota (0.47%), Eukaryota:Metazoa (0.47%)","Bacteria (84.62%), Bacteria:Firmicutes (76.92%), Eukaryota (15.38%), Eukaryota:Metazoa (15.38%)",Twister-P5,Type-P5 twister ribozyme,Gene; ribozyme;
 RF02714,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",snopsi28S-3378,Small nucleolar RNA psi28S-3378,Gene; snRNA; snoRNA; HACA-box;
-RF02721,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (70.00%), Eukaryota:Metazoa (30.00%)",sca_ncR26,Small Cajal body specific RNA ncR26,Gene; snRNA; snoRNA; scaRNA;
 RF02723,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (95.00%), Eukaryota:Viridiplantae (5.00%)",sno_ZL1,Small nucleolar RNA ZL1,Gene; snRNA; snoRNA; CD-box;
 RF02724,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",sno_ZL2,Small nucleolar RNA ZL2,Gene; snRNA; snoRNA; CD-box;
 RF02725,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",sno_ZL8,Small nucleolar RNA ZL8,Gene; snRNA; snoRNA; CD-box;
@@ -1419,7 +1412,6 @@ RF03492,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF03493,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-1281,mir-1281 microRNA precursor family,Gene; miRNA;
 RF03494,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-4680,mir-4680 microRNA precursor family,Gene; miRNA;
 RF03495,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-968,mir-968 microRNA precursor family,Gene; miRNA;
-RF03496,Eukaryota+Viridiplantae,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (92.86%), Eukaryota:Metazoa (7.14%)",MIR2086,MIR2086 microRNA precursor family,Gene; miRNA;
 RF03498,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-3145,mir-3145 microRNA precursor family,Gene; miRNA;
 RF03499,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-702,mir-702 microRNA precursor family,Gene; miRNA;
 RF03500,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-1262,mir-1262 microRNA precursor family,Gene; miRNA;
@@ -1514,7 +1506,6 @@ RF03627,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF03628,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2355,mir-2355 microRNA precursor family,Gene; miRNA;
 RF03629,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-641,mir-641 microRNA precursor family,Gene; miRNA;
 RF03630,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2818,mir-2818 microRNA precursor family,Gene; miRNA;
-RF03631,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (60.00%), Eukaryota:Metazoa (40.00%)",MIR3440,MIR3440 microRNA precursor family,Gene; miRNA;
 RF03633,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-5882,mir-5882 microRNA precursor family,Gene; miRNA;
 RF03634,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-3524,mir-3524 microRNA precursor family,Gene; miRNA;
 RF03635,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2066,mir-2066 microRNA precursor family,Gene; miRNA;
@@ -1533,7 +1524,6 @@ RF03651,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF03652,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2329,mir-2329 microRNA precursor family,Gene; miRNA;
 RF03653,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-971,mir-971 microRNA precursor family,Gene; miRNA;
 RF03656,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2432,mir-2432 microRNA precursor family,Gene; miRNA;
-RF03657,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (88.46%), Eukaryota:Metazoa (11.54%)",MIR6145,MIR6145 microRNA precursor family,Gene; miRNA;
 RF03658,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2300,mir-2300 microRNA precursor family,Gene; miRNA;
 RF03660,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-4018,mir-4018 microRNA precursor family,Gene; miRNA;
 RF03661,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-933,mir-933 microRNA precursor family,Gene; miRNA;
@@ -1591,7 +1581,6 @@ RF03739,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF03740,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-921,mir-921 microRNA precursor family,Gene; miRNA;
 RF03741,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-325,mir-325 microRNA precursor family,Gene; miRNA;
 RF03742,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2162,mir-2162 microRNA precursor family,Gene; miRNA;
-RF03744,Eukaryota+Viridiplantae/Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",MIR3704,MIR3704 microRNA precursor family,Gene; miRNA;
 RF03745,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2063,mir-2063 microRNA precursor family,Gene; miRNA;
 RF03746,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2318,mir-2318 microRNA precursor family,Gene; miRNA;
 RF03747,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-4536,mir-4536 microRNA precursor family,Gene; miRNA;
@@ -1620,7 +1609,6 @@ RF03773,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF03774,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2110,mir-2110 microRNA precursor family,Gene; miRNA;
 RF03775,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-7578,mir-7578 microRNA precursor family,Gene; miRNA;
 RF03776,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2068,mir-2068 microRNA precursor family,Gene; miRNA;
-RF03777,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (61.54%), Eukaryota:Metazoa (38.46%)",MIR533,MIR533 microRNA precursor family,Gene; miRNA;
 RF03778,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-483,mir-483 microRNA precursor family,Gene; miRNA;
 RF03779,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-1805,mir-1805 microRNA precursor family,Gene; miRNA;
 RF03780,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-3389,mir-3389 microRNA precursor family,Gene; miRNA;
@@ -1741,7 +1729,6 @@ RF03947,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF03948,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-5045,mir-5045 microRNA precursor family,Gene; miRNA;
 RF03949,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-8830,mir-8830 microRNA precursor family,Gene; miRNA;
 RF03950,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-4928,mir-4928 microRNA precursor family,Gene; miRNA;
-RF03951,Eukaryota+Viridiplantae/Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (90.00%), Eukaryota:Viridiplantae (10.00%)",MIR7725,MIR7725 microRNA precursor family,Gene; miRNA;
 RF03952,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-3718,mir-3718 microRNA precursor family,Gene; miRNA;
 RF03953,Eukaryota+Metazoa/No Data,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",No Data,mir-5350,mir-5350 microRNA precursor family,Gene; miRNA;
 RF03954,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-8993,mir-8993 microRNA precursor family,Gene; miRNA;
@@ -1763,7 +1750,6 @@ RF03971,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF03972,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-3150,mir-3150 microRNA precursor family,Gene; miRNA;
 RF03973,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-5615,mir-5615 microRNA precursor family,Gene; miRNA;
 RF03975,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-5881,mir-5881 microRNA precursor family,Gene; miRNA;
-RF03976,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (57.14%), Eukaryota:Metazoa (28.57%)",MIR898,MIR898 microRNA precursor family,Gene; miRNA;
 RF03977,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-976,mir-976 microRNA precursor family,Gene; miRNA;
 RF03978,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-1269,mir-1269 microRNA precursor family,Gene; miRNA;
 RF03979,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-2006,mir-2006 microRNA precursor family,Gene; miRNA;
@@ -1862,7 +1848,6 @@ RF04107,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF04108,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (95.00%), Eukaryota:Fungi (5.00%)",mir-2513,mir-2513 microRNA precursor family,Gene; miRNA;
 RF04109,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-1305,mir-1305 microRNA precursor family,Gene; miRNA;
 RF04115,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-6130,mir-6130 microRNA precursor family,Gene; miRNA;
-RF04119,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (96.30%), Eukaryota:Viridiplantae (77.78%), Eukaryota:Metazoa (11.11%), Eukaryota:Fungi (7.41%), Bacteria (3.70%), Bacteria:Proteobacteria (3.70%)",MIR1858,MIR1858 microRNA precursor family,Gene; miRNA;
 RF04121,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-1289,mir-1289 microRNA precursor family,Gene; miRNA;
 RF04122,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-1204,mir-1204 microRNA precursor family,Gene; miRNA;
 RF04123,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-3127,mir-3127 microRNA precursor family,Gene; miRNA;
@@ -1873,7 +1858,6 @@ RF04138,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF04140,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-3118,mir-3118 microRNA precursor family,Gene; miRNA;
 RF04142,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (99.12%), Eukaryota:Alveolata (0.88%)",mir-1299,mir-1299 microRNA precursor family,Gene; miRNA;
 RF04146,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-4742,mir-4742 microRNA precursor family,Gene; miRNA;
-RF04151,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (70.83%), Eukaryota:Metazoa (29.17%)",MIR4387,MIR4387 microRNA precursor family,Gene; miRNA;
 RF04152,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-3618,mir-3618 microRNA precursor family,Gene; miRNA;
 RF04154,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-1277,mir-1277 microRNA precursor family,Gene; miRNA;
 RF04155,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-9236,mir-9236 microRNA precursor family,Gene; miRNA;
@@ -1892,7 +1876,6 @@ RF04193,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF04194,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-57,mir-57 microRNA precursor family,Gene; miRNA;
 RF04197,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-9457,mir-9457 microRNA precursor family,Gene; miRNA;
 RF04200,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-9437,mir-9437 microRNA precursor family,Gene; miRNA;
-RF04203,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (80.00%), Eukaryota:Metazoa (20.00%)",MIR1144,MIR1144 microRNA precursor family,Gene; miRNA;
 RF04204,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-3473,mir-3473 microRNA precursor family,Gene; miRNA;
 RF04212,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-8904,mir-8904 microRNA precursor family,Gene; miRNA;
 RF04215,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-9214,mir-9214 microRNA precursor family,Gene; miRNA;
@@ -1913,8 +1896,6 @@ RF04237,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF04238,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-4012,mir-4012 microRNA precursor family,Gene; miRNA;
 RF04239,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-4679,mir-4679 microRNA precursor family,Gene; miRNA;
 RF04240,Eukaryota+Metazoa/Eukaryota,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (66.67%), Eukaryota:Viridiplantae (22.81%)",mir-4716,mir-4716 microRNA precursor family,Gene; miRNA;
-RF04241,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (88.89%), Eukaryota:Metazoa (11.11%)",mir-5014,mir-5014 microRNA precursor family,Gene; miRNA;
-RF04244,Eukaryota+Viridiplantae/Eukaryota,"Eukaryota (100.00%), Eukaryota:Viridiplantae (100.00%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (69.31%), Eukaryota:Metazoa (30.69%)",MIR169_6,MIR169_6 microRNA precursor family,Gene; miRNA;
 RF04247,Eukaryota,"Eukaryota (97.32%), Eukaryota:Metazoa (58.93%), Eukaryota:Fungi (38.39%), Other (1.79%), unclassified sequences (0.89%)","Eukaryota (100.00%), Eukaryota:Metazoa (56.11%), Eukaryota:Fungi (43.82%), Eukaryota:Viridiplantae (0.08%)",bZIP,bZIP non canonical Hac1/Xbp1 intron,Gene; sRNA;
 RF04249,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-310,mir-310 microRNA precursor family,Gene; miRNA;
 RF04250,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",mir-236,mir-236 microRNA precursor family,Gene; miRNA;
@@ -1961,4 +1942,3 @@ RF04302,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eu
 RF04327,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",snoMe28S-A3420,Drosophila C/D box small nucleolar RNA snoMe28S-A3420 family,Gene; snRNA; snoRNA; CD-box;
 RF04329,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",snoMe18S-C1367,Drosophila C/D box small nucleolar RNA snoMe18S-C1367 family,Gene; snRNA; snoRNA; CD-box;
 RF04330,Eukaryota+Metazoa,"Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)","Eukaryota (100.00%), Eukaryota:Metazoa (100.00%)",snoMe28S-C3422,Drosophila C/D box small nucleolar RNA snoMe28S-C3422 family,Gene; snRNA; snoRNA; CD-box;
-RF04343,Eukaryota+Viridiplantae,"Eukaryota (69.42%), Eukaryota:Viridiplantae (69.42%), unclassified sequences (30.58%)","Eukaryota (100.00%), Eukaryota:Viridiplantae (90.24%), Eukaryota:Metazoa (7.32%), Eukaryota:Stramenopiles (2.44%)",Plastid-psbA-2,Plastid-psbA-2 3UTR RNA,Cis-reg;

@@ -20,6 +20,8 @@ Each group (domain or subgroup) has both a `.csv` file and a `.clanin` file:
 
 Two files cover all families: `all-domains.csv` (the same seven columns, for every family) and `lineage-counts.csv`, which gives for each family the number of lineages in each group with a full region hit, after a first row (`Total`) with each group's number of lineages with a hit to any family. Together they contain the numbers behind the data rules below (the hand-curated lists are in `rfam-taxonomy.py`), so you can apply your own thresholds when parsing them.
 
+`human.csv` and `human.clanin` list the families found in the human genome, with extra columns on how many of each family's human hits are genes and how many are pseudogenes (see [The human file](#the-human-file)).
+
 CSV files contain seven columns:
 
 1. `Family` = Rfam accession (e.g. RF00001)
@@ -83,7 +85,7 @@ Two hand-curated lists in `rfam-taxonomy.py` correct the rules above for specifi
 
 - `GROUP_INCLUDE` adds families to a group file (and so to its parent domain's file) that the rules miss, usually because the RNA is present in only part of the group. For example, SNORD36 ([RF00049](http://rfam.org/family/RF00049)) is in `fungi.csv` although it has no fungal seed sequence and hits under 5% of fungal taxa. Some entries also include a family whose seed has no sequence from the group's parent domain, when the evidence is clear that its hits there are real: CRISPR-DR2 ([RF01315](http://rfam.org/family/RF01315)) in `crenarchaeota.csv`, and the bacterial SRP RNA ([RF00169](http://rfam.org/family/RF00169)) in `viridiplantae.csv` for plastid SRP RNA.
 - Rfam does not yet have mitochondrial or plastid rRNA families. Organellar rRNA is annotated by the bacterial SSU and LSU rRNA models ([RF00177](http://rfam.org/family/RF00177), [RF02541](http://rfam.org/family/RF02541)), so `GROUP_INCLUDE` adds both to every eukaryotic subgroup file (and so to `eukaryota.csv`) as stand-ins, until Rfam has organellar rRNA families. Their hits in eukaryotic sequences are therefore usually mitochondrial or plastid rRNA (or organellar DNA inserted in the nuclear genome), not bacterial contamination.
-- `GROUP_EXCLUDE` removes families from a group file that the rules include, for example the animal microRNA mir-16 ([RF00254](http://rfam.org/family/RF00254)) from `viridiplantae.csv` and `alveolata.csv`, and the iron-response element IRE_II ([RF02253](http://rfam.org/family/RF02253)) from `viridiplantae.csv`, where all their hits are weak, near the gathering threshold. It is checked after every other rule. Excluding a family from a parent domain file while a subgroup file still includes it is an error.
+- `GROUP_EXCLUDE` removes families from a group file that the rules include, where all their hits in the group are weak, near the gathering threshold (GA): for example the animal microRNA mir-16 ([RF00254](http://rfam.org/family/RF00254)) from `viridiplantae.csv` and `alveolata.csv`, the iron-response element IRE_II ([RF02253](http://rfam.org/family/RF02253)) from `viridiplantae.csv`, and 20 plant families with no animal seed sequence, such as the plant microRNA MIR480 ([RF00782](http://rfam.org/family/RF00782)), from `metazoa.csv` (all their animal hits are within 15 bits of GA). It is checked after every other rule. Excluding a family from a parent domain file while a subgroup file still includes it is an error.
 
 Each entry has a comment giving the reason. Both lists need re-checking at each Rfam release: every run prints a report saying, for each entry, whether the rules alone would now make the same decision (if so, the entry is redundant and can be removed), and how many of the group's taxa have hits to the family.
 
@@ -92,6 +94,34 @@ When both a parent domain and its subgroup each account for ≥90% of the sequen
 In the `Seed groups` and `Full region groups` columns (columns 3 and 4), subgroups are displayed with their parent prefix using a colon separator to indicate the hierarchical relationship (e.g., _Eukaryota:Fungi_). The percentages for subgroups are also included in their parent domain's percentage.
 
 :white_check_mark: View [summary](./domains/Readme.md) with the number of families observed in each group.
+
+## The human file
+
+`human.csv` lists the Rfam families found in the human genome, for annotating human sequences (`human.clanin` is its clan file). A family is included if at least one of its significant full region hits, or at least one of its seed sequences, is on a human sequence (NCBI taxid 9606), and it is in `metazoa.csv`. In Rfam 15.1 this gives 1,079 families: 1,076 with significant hits in the human genome (all of them on the chromosomes or the mitochondrial genome) and 3 human RNAs that are in their seed but have no significant hit (IRES_APC, mir-1224 and mir-297). Two families whose human seed sequence comes from a virus integrated in a human sequence are left out with `GROUP_EXCLUDE` (VA, [RF00102](http://rfam.org/family/RF00102), adenovirus; HIV_PBS, [RF00375](http://rfam.org/family/RF00375), HIV-1). The requirement to be in `metazoa.csv` leaves out one family, the archaeal LSU rRNA ([RF02540](http://rfam.org/family/RF02540)), whose five human hits are nuclear copies of part of the mitochondrial LSU rRNA gene; the mitochondrial LSU rRNA itself is found by the bacterial LSU rRNA model ([RF02541](http://rfam.org/family/RF02541)), which is in `metazoa.csv`. The rule is defined for any species in `SPECIES` in `rfam-taxonomy.py`, so files for other species can be added the same way.
+
+A family in `human.csv` has hits in the human genome, but that does not make every hit a gene. Many RNA genes have hundreds of pseudogenes or copies in repeats, which the family's model also finds: for example, U6 snRNA has 5 genes and over 1,200 pseudogenes, and most hits of the SRP RNA model are Alu elements, which derive from SRP RNA. `human.csv` cannot tell which of the hits in your own search are genes, but six extra columns show what to expect for each family:
+
+8. `Human hits` = number of significant full region hits on human sequences in Rfam: the GRCh38 assembly, including its alternate loci and patches
+9. `Human seed sequences` = number of human sequences in the seed alignment
+10. `Functional gene hits` = hits that match a gene that [HGNC](https://www.genenames.org) lists as a gene and not as a pseudogene (e.g. _RNU6-1_)
+11. `Pseudogene hits` = hits that match an HGNC pseudogene (e.g. _RNU6-123P_), or a gene without an HGNC symbol that GENCODE or RefSeq label as a pseudogene
+12. `mRNA/lncRNA exon hits` = other hits in an exon of an HGNC protein-coding or long non-coding RNA gene. For cis-regulatory elements (e.g. the histone 3' UTR stem-loop and SECIS elements) these are usually the functional copies; for other families they are often repeat-derived copies in an untranslated region
+13. `Other hits` = all other hits: in an intron, in unannotated sequence, or matching only an automatically predicted gene without an HGNC symbol (such predictions are often themselves made with Rfam models)
+
+Columns 10 to 13 count only hits on the primary assembly (the chromosomes, the unlocalized and unplaced scaffolds and the mitochondrial genome), so they add up to fewer than `Human hits`: hits on alternate loci and patches repeat sequences of the primary assembly. A hit matches a gene if they are on the same strand and the overlap covers at least half of the hit and at least a quarter of the gene; genes come from the GENCODE and NCBI RefSeq annotations of GRCh38 (RefSeq is the source for tRNA genes, which GENCODE annotates separately), and gene and pseudogene status from HGNC. Intronic hits are not counted as matching the protein-coding or lncRNA gene they are in. If a hit matches both a gene and a pseudogene, the one with the larger overlap decides. Some examples (primary assembly hits):
+
+| Family | Functional gene | Pseudogene | mRNA/lncRNA exon | Other |
+|---|---:|---:|---:|---:|
+| U6 ([RF00026](http://rfam.org/family/RF00026)) | 5 | 1,295 | 1 | 46 |
+| 7SK ([RF00100](http://rfam.org/family/RF00100)) | 1 | 279 | 2 | 37 |
+| Metazoa_SRP ([RF00017](http://rfam.org/family/RF00017)) | 3 | 628 | 269 | 11,627 |
+| 5S_rRNA ([RF00001](http://rfam.org/family/RF00001)) | 17 | 297 | 0 | 53 |
+| tRNA ([RF00005](http://rfam.org/family/RF00005)) | 454 | 28 | 3 | 296 |
+| Y_RNA ([RF00019](http://rfam.org/family/RF00019)) | 4 | 67 | 21 | 645 |
+| let-7 ([RF00027](http://rfam.org/family/RF00027)) | 12 | 0 | 0 | 0 |
+| Histone3 ([RF00032](http://rfam.org/family/RF00032)) | 0 | 0 | 47 | 4 |
+
+The counts depend on the annotation: a hit to an unannotated pseudogene is counted in `Other hits`, and genes missing from the annotation make `Functional gene hits` too low (for example, about 90 of HGNC's tRNA genes have no coordinates in either annotation). The counts in this repository were made with GENCODE release 50 (Ensembl 116), the NCBI RefSeq annotation of GRCh38.p14 (GCF_000001405.40-RS_2026_11) and the HGNC complete set of 23 November 2026, by `scripts/human_gene_counts.py` (see [Updating the data](#updating-the-data)), which writes them to `data-species/human-gene-counts.csv`; `rfam-taxonomy.py` adds them to `human.csv`.
 
 ## Retrieving the data
 
@@ -111,6 +141,8 @@ The latest version of the files can be retrieved directly from GitHub using the 
 - https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/viroids.clanin
 - https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/unclassified-sequences.csv
 - https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/unclassified-sequences.clanin
+- https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/human.csv
+- https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/human.clanin
 
 In addition to the domain-level files listed above, CSV and clanin files are also available for the following subgroups: Archaea (**euryarchaeota**, **crenarchaeota**, **thaumarchaeota**); Bacteria (**proteobacteria**, **firmicutes**, **actinobacteria**, **bacteroidetes**, **cyanobacteria**); Eukaryota (**fungi**, **viridiplantae**, **metazoa**, **amoebozoa**, **alveolata**, **stramenopiles**); Viruses (**flaviviridae**, **coronaviridae**, **retroviridae**, **herpesviridae**, **picornaviridae**, **orthomyxoviridae**). These files follow the same URL pattern as the domain files.
 
@@ -204,7 +236,17 @@ pushed to GitHub.
     python rfam-taxonomy.py --seed-threshold 5 --parent-seed-threshold 5 --out-dir domains-seed5
     ```
 
-    By default the files are written to `domains/`, replacing the files in this repository; use `--out-dir` to write them to another directory instead, and `--groups` (e.g. `--groups Viridiplantae,Metazoa`) to write only some groups' `.csv` and `.clanin` files (`all-domains.csv` and `lineage-counts.csv` are always written; the summary only when all groups are). The files in this repository were generated with the defaults.
+    By default the files are written to `domains/`, replacing the files in this repository; use `--out-dir` to write them to another directory instead, and `--groups` (e.g. `--groups Viridiplantae,Metazoa,Human`) to write only some groups' `.csv` and `.clanin` files (`all-domains.csv` and `lineage-counts.csv` are always written; the summary only when all groups are). The files in this repository were generated with the defaults.
+
+    The gene and pseudogene counts in `human.csv` are read from `data-species/human-gene-counts.csv`, which needs updating when Rfam or the human genome annotation changes (`rfam-taxonomy.py` warns if a family with human hits is missing from it). It is made from four files that must be downloaded first: the GENCODE annotation of all sequence regions (`gencode.vNN.chr_patch_hapl_scaff.annotation.gtf.gz` from https://www.gencodegenes.org/human/), the NCBI RefSeq annotation and assembly report of GRCh38.p14 (`GCF_000001405.40_GRCh38.p14_genomic.gff.gz` and `GCF_000001405.40_GRCh38.p14_assembly_report.txt` from https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/), and the HGNC complete set (`hgnc_complete_set.txt` from https://www.genenames.org/download/archive/). Then run, before `rfam-taxonomy.py` (this takes a few minutes):
+
+    ```
+    python -m scripts.human_gene_counts --gencode gencode.v50.chr_patch_hapl_scaff.annotation.gtf.gz \
+        --refseq GCF_000001405.40_GRCh38.p14_genomic.gff.gz --hgnc hgnc_complete_set.txt \
+        --assembly-report GCF_000001405.40_GRCh38.p14_assembly_report.txt
+    ```
+
+    and update the versions given in [The human file](#the-human-file).
 
 1. Review the changes
 

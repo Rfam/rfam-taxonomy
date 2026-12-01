@@ -192,6 +192,32 @@ GROUP_EXCLUDE = {
     'Alveolata': [
         'RF00254', # mir-16: animal miRNA; alveolate hits are weak (best E-value 0.02), near the GA threshold
     ],
+    # Plant families with no animal seed sequence, whose animal hits are all within 15 bits of GA.
+    # The hits are scattered across unrelated animals; several are in plant-feeding insects (plant
+    # DNA in the assembly). Rfam E-values are not a useful test here: a hit just over a high GA can
+    # have a very small E-value.
+    'Metazoa': [
+        'RF00318', # snoZ175: plant C/D box snoRNA; animal hit is weak (45.0 bits, GA 43.0)
+        'RF00704', # MIR397: plant miRNA; animal hits are weak (best 58.1 bits, GA 55.0)
+        'RF00721', # MIR475: plant miRNA; animal hits are weak (best 75.7 bits, GA 70.0)
+        'RF00779', # MIR474: plant miRNA; animal hits are weak (best 57.6 bits, GA 48.0)
+        'RF00782', # MIR480: plant miRNA; animal hits are weak (best 43.5 bits, GA 35.0)
+        'RF00845', # MIR158: plant miRNA; animal hits are weak (best 68.0 bits, GA 67.0)
+        'RF02721', # sca_ncR26: plant scaRNA; animal hits are weak (best 42.5 bits, GA 37.0)
+        'RF03496', # MIR2086: plant miRNA; animal hit is weak (52.6 bits, GA 50.0)
+        'RF03631', # MIR3440: plant miRNA; animal hits are weak (best 105.4 bits, GA 105.0)
+        'RF03657', # MIR6145: plant miRNA; animal hits are weak (best 56.5 bits, GA 53.4)
+        'RF03744', # MIR3704: plant miRNA; animal hit is weak (68.0 bits, GA 60.0)
+        'RF03777', # MIR533: plant miRNA; animal hits are weak (best 82.5 bits, GA 80.0)
+        'RF03951', # MIR7725: plant miRNA; animal hits are weak (best 85.6 bits, GA 77.0)
+        'RF03976', # MIR898: plant miRNA; animal hits are weak (best 78.3 bits, GA 75.0)
+        'RF04119', # MIR1858: plant miRNA; animal hits are weak (best 138.1 bits, GA 137.0)
+        'RF04151', # MIR4387: plant miRNA; animal hits are weak (best 87.3 bits, GA 84.0)
+        'RF04203', # MIR1144: plant miRNA; animal hit is weak (93.0 bits, GA 90.0)
+        'RF04241', # mir-5014: plant miRNA; animal hits are weak (best 102.7 bits, GA 101.0)
+        'RF04244', # MIR169_6: plant miRNA; animal hits are weak (best 62.7 bits, GA 54.0)
+        'RF04343', # Plastid-psbA-2: plastid cis-regulatory element; animal hits are weak (best 69.9 bits, GA 55.8)
+    ],
 }
 
 

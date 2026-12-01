@@ -5,6 +5,7 @@ The number of Rfam families and clans for each group (number of lines in .csv / 
    2739 / 118  eukaryota
    1943 / 72   metazoa
    1143 / 26   bacteria
+   1079 / 44   human
     665 / 14   proteobacteria
     554 / 23   viridiplantae
     377 / 15   firmicutes

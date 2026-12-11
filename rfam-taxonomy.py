@@ -77,7 +77,7 @@ SUBGROUP_THRESHOLD = 5  # include families with at least 5% of a group in full r
 # Also include families found in at least PRESENCE_THRESHOLD% of the taxa of a group that have any
 # full region hit, and in at least PRESENCE_MIN_TAXA of them (and its parent in seed). This catches
 # RNAs present throughout a group whose hits are outnumbered by other groups (e.g. U6 snRNA in Fungi:
-# 66% of fungal taxa, but under 2% of the hits, because animal and plant genomes carry many copies).
+# 95% of fungal taxa, but under 2% of the hits, because animal and plant genomes carry many copies).
 PRESENCE_THRESHOLD = 5
 PRESENCE_MIN_TAXA = 3
 # Also include families with at least SEED_THRESHOLD% of their seed sequences from a group, and at
@@ -330,21 +330,31 @@ def get_taxonomic_distribution(rfam_acc, DATA_PATH, exclude_unclassified=False):
     return data
 
 
+def lineage_key(tax_string):
+    """
+    Return the lineage string used to identify a lineage, without its trailing period: the database
+    stores some lineages both with and without one (e.g. '...; Pseudomonas.' and '...; Pseudomonas').
+    """
+    return tax_string.rstrip('. ')
+
+
 def get_group_taxa(rfam_acc):
     """
-    Return the set of taxa with full region hits in each group (domain and subgroup) for a family.
-    Each row of the data files is one lineage string, which stops at the genus in most cases, and its
-    NCBI taxid is one representative of that lineage (the query groups hits by lineage string). So the
-    taxa counted here are lineages, roughly genera, identified by that representative taxid.
+    Return the set of lineages with full region hits in each group (domain and subgroup) for a family.
+    Each row of the data files is one lineage string, which stops at the genus in most cases, so the
+    lineages counted here are roughly genera. Lineages are identified by their lineage string (see
+    lineage_key()), not by the NCBI taxid in the data files: that taxid is one arbitrary member of the
+    lineage (the query groups hits by lineage string), and which member it is differs between families,
+    so counting taxids across families would count one lineage several times.
 
     Example:
-    {'Eukaryota': {'4932', '9606', ...}, 'Fungi': {'4932', ...}, 'Metazoa': {'9606', ...}}
+    {'Eukaryota': {'Eukaryota; Fungi; ...; Saccharomyces', ...}, 'Fungi': {...}, 'Metazoa': {...}}
     """
     taxa = {}
     with open(os.path.join(DATA_FULL_REGION_PATH, '{}.csv'.format(rfam_acc)), 'r') as f:
-        for tax_string, _, taxid in csv.reader(f):
+        for tax_string, _, _ in csv.reader(f):
             for group in get_lineage_groups(tax_string)[1]:
-                taxa.setdefault(group, set()).add(taxid)
+                taxa.setdefault(group, set()).add(lineage_key(tax_string))
     return taxa
 
 
@@ -599,7 +609,7 @@ def write_output_files(data, cutoff, full_threshold=SUBGROUP_THRESHOLD,
     sorted_domains = subgroups + parents + other_domains
     placement_labels = {line[0]: get_placement_labels(line, cutoff) for line in data}
 
-    # Taxa with full region hits for each family and group, and in total for each group
+    # Lineages with full region hits for each family and group, and in total for each group
     family_taxa = {line[0]: get_group_taxa(line[0]) for line in data}
     group_taxa_count = {}
     for group in ALL_GROUPS:

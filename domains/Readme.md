@@ -3,21 +3,21 @@
 ```
 The number of Rfam families and clans for each group (number of lines in .csv / .clanin files):
    2739 / 118  eukaryota
-   1943 / 72   metazoa
+   1944 / 72   metazoa
    1143 / 26   bacteria
    1079 / 44   human
     665 / 14   proteobacteria
-    554 / 23   viridiplantae
+    555 / 24   viridiplantae
     377 / 15   firmicutes
     263 / 12   viruses
     157 / 22   fungi
     145 / 7    actinobacteria
-    130 / 8    alveolata
+    137 / 9    alveolata
     127 / 7    archaea
     120 / 1    unclassified sequences
     100 / 5    euryarchaeota
-     76 / 5    bacteroidetes
-     67 / 2    cyanobacteria
+     77 / 5    bacteroidetes
+     69 / 2    cyanobacteria
      49 / 2    herpesviridae
      46 / 8    amoebozoa
      46 / 3    crenarchaeota

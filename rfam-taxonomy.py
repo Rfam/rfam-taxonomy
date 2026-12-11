@@ -169,9 +169,6 @@ GROUP_INCLUDE = {
     'Amoebozoa': ORGANELLAR_RRNA_STAND_INS,
     'Alveolata': ORGANELLAR_RRNA_STAND_INS,
     'Stramenopiles': ORGANELLAR_RRNA_STAND_INS,
-    'Actinobacteria': [
-        'RF01051', # c-di-GMP-I: no actinobacterial seed, but 43% of the clan's actinobacterial hits
-    ],
     'Crenarchaeota': [
         'RF01315', # CRISPR-DR2: bacterial seed, but 40% of the clan's archaeal (all crenarchaeal) hits
     ],
@@ -189,9 +186,12 @@ GROUP_EXCLUDE = {
     'Viridiplantae': [
         'RF00254', # mir-16: animal miRNA; plant hits are weak (best E-value 9e-5), near the GA threshold
         'RF02253', # IRE_II: animal iron-response element; plant hits are weak (best 36.4 bits, GA 30.0)
+        'RF00103', # mir-1: animal miRNA; plant hits are weak (best 50.4 bits, GA 45.6)
+        'RF00066', # U7: animal U7 snRNA; plant hits are weak (best 38.4 bits, GA 34.0)
     ],
     'Alveolata': [
         'RF00254', # mir-16: animal miRNA; alveolate hits are weak (best E-value 0.02), near the GA threshold
+        'RF00782', # MIR480: plant miRNA; alveolate hits are weak (best 37.0 bits, GA 35.0)
     ],
     # Plant families with no animal seed sequence, whose animal hits are all within 15 bits of GA.
     # The hits are scattered across unrelated animals; several are in plant-feeding insects (plant

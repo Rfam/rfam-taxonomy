@@ -172,21 +172,27 @@ It is also possible to download the data and use it locally or regenerate the fi
     cmfetch -o fungi-90pct.cm -f Rfam.cm.gz -
     ```
 
-- When using group-specific CM files (created as shown above), you should use the corresponding `.clanin` file with `cmscan --clanin` to ensure proper clan competition filtering. The `--clanin` option must be used with `--fmt 2` and `--tblout`. For example:
+- To search sequences with a group's models, press the CM file with _cmpress_ (once, before the first search), download the group's `.clanin` file, and run _cmscan_ with the options Rfam uses for genome annotation (see the [Rfam documentation](https://docs.rfam.org/en/latest/genome-annotation.html)). For example, for 2.5 million nucleotides of bacterial sequence in `sequences.fa`:
 
     ```
-    cmscan --cpu 4 --fmt 2 --clanin bacteria.clanin --tblout results.tbl bacteria.cm sequences.fa
+    cmpress bacteria.cm
+    curl -O https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/bacteria.clanin
+    cmscan -Z 5 --cut_ga --rfam --nohmmonly --cpu 4 --fmt 2 --clanin bacteria.clanin \
+        --tblout results.tbl bacteria.cm sequences.fa > results.cmscan
     ```
 
-    The `.clanin` files contain clan membership information for families present in each group, ensuring that `cmscan` correctly handles competing models from the same clan when using modified CM subsets.
+    `--cut_ga` reports only hits that score at least the family's gathering threshold (GA), the threshold Rfam uses for its own annotation; without it, _cmscan_ reports every hit with an E-value of 10 or less, which includes many false positives. `--rfam` uses the faster filter settings with which the GA thresholds were set, and `--nohmmonly` searches every model as a CM, including models with no base pairs. `-Z` makes the E-values correct: it is the total length of the sequences in millions of nucleotides, times two because both strands are searched (`esl-seqstat sequences.fa` prints the total length).
+
+    The `.clanin` files contain clan membership information for the families in each group, so that _cmscan_ correctly handles competing models from the same clan when using a subset of the Rfam models. The `--clanin` option must be used with `--fmt 2` and `--tblout`.
 
     **Additional clan-related options:**
     - `--oclan`: Only mark overlaps between models in the same clan (requires `--clanin`, `--fmt 2`, and `--tblout`)
-    - `--oskip`: Omit lower-scoring overlapping hits from the tabular output file (requires `--fmt 2` and `--tblout`). When combined with `--oclan`, only omits overlaps within the same clan.
+    - `--oskip`: Omit lower-scoring overlapping hits from the tabular output file (requires `--fmt 2` and `--tblout`). When combined with `--oclan`, only omits overlaps within the same clan. Without `--oskip`, the overlapping hits are marked with `=` in the tabular output, and `grep -v " = " results.tbl` removes them, as in the Rfam documentation.
 
     Example using all clan options:
     ```
-    cmscan --cpu 4 --fmt 2 --clanin bacteria.clanin --oclan --oskip --tblout results.tbl bacteria.cm sequences.fa
+    cmscan -Z 5 --cut_ga --rfam --nohmmonly --cpu 4 --fmt 2 --clanin bacteria.clanin --oclan --oskip \
+        --tblout results.tbl bacteria.cm sequences.fa > results.cmscan
     ```
 
 - You can also further process the [all-domains.csv](./domains/all-domains.csv) file. For example, to eliminate any families that find hits outside Bacteria, you can focus on rows where the second column is `Bacteria` or `Bacteria+<subgroup>` (e.g. `Bacteria+Proteobacteria`, with no `/`) and the third and the fourth columns (the group percentages) contain `Bacteria (100.00%)`. Note that such a subset would ignore many important RNA families that detect some contamination in eukaryotic sequences.

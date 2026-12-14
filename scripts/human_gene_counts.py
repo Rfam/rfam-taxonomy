@@ -102,6 +102,14 @@ def gene_class(hgnc_id, is_pseudogene, hgnc):
     return 'other pseudogene' if is_pseudogene else None
 
 
+def is_host_gene(gene_type, hgnc_id, hgnc):
+    """
+    Return True for a protein-coding or lncRNA gene with an HGNC ID that HGNC does not call a pseudogene. Hits in
+    exons of these genes are classed 'exon'. Genes without an HGNC ID are not host genes.
+    """
+    return gene_type in HOST_TYPES and hgnc_id in hgnc and hgnc[hgnc_id][1] != 'pseudogene'
+
+
 def read_annotation(gencode, refseq, to_genbank, hgnc):
     """
     Return the genes and exons to compare with the hits, as {(GenBank accession, strand): sorted list
@@ -124,7 +132,7 @@ def read_annotation(gencode, refseq, to_genbank, hgnc):
             attributes = dict(attribute.findall(fields[8]))
             gene_type = attributes.get('gene_type', '')
             hgnc_id = attributes.get('hgnc_id', '')
-            if gene_type in HOST_TYPES and hgnc.get(hgnc_id, ('', 'pseudogene'))[1] != 'pseudogene':
+            if is_host_gene(gene_type, hgnc_id, hgnc):
                 if fields[2] == 'exon':
                     add(fields[0], fields[3], fields[4], fields[6], 'exon', 'exon')
             elif fields[2] == 'gene':
@@ -141,7 +149,7 @@ def read_annotation(gencode, refseq, to_genbank, hgnc):
             attributes = dict(kv.split('=', 1) for kv in fields[8].split(';') if '=' in kv)
             match = re.search(r'HGNC:(HGNC:\d+)', attributes.get('Dbxref', ''))
             hgnc_id = match.group(1) if match else ''
-            if attributes.get('gene_biotype') in HOST_TYPES and hgnc.get(hgnc_id, ('', ''))[1] != 'pseudogene':
+            if is_host_gene(attributes.get('gene_biotype'), hgnc_id, hgnc):
                 continue  # exons of protein-coding and lncRNA genes come from GENCODE
             add(fields[0], fields[3], fields[4], fields[6], 'gene',
                 gene_class(hgnc_id, fields[2] == 'pseudogene' or attributes.get('pseudo') == 'true', hgnc))

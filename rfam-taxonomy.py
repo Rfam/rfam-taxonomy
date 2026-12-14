@@ -192,6 +192,7 @@ GROUP_EXCLUDE = {
     'Alveolata': [
         'RF00254', # mir-16: animal miRNA; alveolate hits are weak (best E-value 0.02), near the GA threshold
         'RF00782', # MIR480: plant miRNA; alveolate hits are weak (best 37.0 bits, GA 35.0)
+        'RF00013', # 6S: bacterial RNA; its alveolate hits are in Symbiodiniaceae assemblies, likely bacterial contamination
     ],
     # Plant families with no animal seed sequence, whose animal hits are all within 15 bits of GA.
     # The hits are scattered across unrelated animals; several are in plant-feeding insects (plant

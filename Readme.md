@@ -95,17 +95,6 @@ In the `Seed groups` and `Full region groups` columns (columns 3 and 4), subgrou
 
 :white_check_mark: View [summary](./domains/Readme.md) with the number of families observed in each group.
 
-### Taxonomic levels and lowest common ancestor
-
-The [taxonomic_levels.txt](./domains/taxonomic_levels.txt) file is a tab-separated file based on the full region hits that lists for each family:
-
-- `Taxa` = number of distinct lineages where the family is found
-- `LCA` = lowest common ancestor, the most specific taxon shared by all lineages (`cellular organisms` or `root` if the lineages span several domains, `NA` if there are no hits)
-- the number of lineages within _Archaea_, _Bacteria_, _Eukaryota_, _Fungi_, _Metazoa_, _Chordata_, and _Viridiplantae_, as well as within the Ensembl divisions (for example, `EnsemblMetazoa` is _Metazoa_ excluding _Chordata_ and `EnsemblProtists` is _Eukaryota_ excluding _Fungi_, _Metazoa_, and _Viridiplantae_)
-- `LCA_<level>` = lowest common ancestor of the lineages within each level (or `outside <level>` if there are none)
-
-The counts and the LCA are based on the lineages stored in the Rfam database, which stop at the genus level in most cases and do not include every NCBI taxonomy rank, so the LCA can be less specific than the one computed using the full NCBI taxonomy.
-
 ## The human file
 
 `human.csv` lists the Rfam families found in the human genome, for annotating human sequences (`human.clanin` is its clan file). A family is included if at least one of its significant full region hits, or at least one of its seed sequences, is on a human sequence (NCBI taxid 9606), and it is in `metazoa.csv`. In Rfam 15.1 this gives 1,079 families: 1,076 with significant hits in the human genome (all of them on the chromosomes or the mitochondrial genome) and 3 human RNAs that are in their seed but have no significant hit (IRES_APC, mir-1224 and mir-297). Two families whose human seed sequence comes from a virus integrated in a human sequence are left out with `GROUP_EXCLUDE` (VA, [RF00102](http://rfam.org/family/RF00102), adenovirus; HIV_PBS, [RF00375](http://rfam.org/family/RF00375), HIV-1). The requirement to be in `metazoa.csv` leaves out one family, the archaeal LSU rRNA ([RF02540](http://rfam.org/family/RF02540)), whose five human hits are nuclear copies of part of the mitochondrial LSU rRNA gene; the mitochondrial LSU rRNA itself is found by the bacterial LSU rRNA model ([RF02541](http://rfam.org/family/RF02541)), which is in `metazoa.csv`. The rule is defined for any species in `SPECIES` in `rfam-taxonomy.py`, so files for other species can be added the same way.
@@ -134,12 +123,33 @@ Columns 10 to 13 count only hits on the primary assembly (the chromosomes, the u
 
 The counts depend on the annotation: a hit to an unannotated pseudogene is counted in `Other hits`, and genes missing from the annotation make `Functional gene hits` too low (for example, about 90 of HGNC's tRNA genes have no coordinates in either annotation). The counts in this repository were made with GENCODE release 50 (Ensembl 116), the NCBI RefSeq annotation of GRCh38.p14 (GCF_000001405.40-RS_2026_11) and the HGNC complete set of 23 November 2026, by `scripts/human_gene_counts.py` (see [Updating the data](#updating-the-data)), which writes them to `data-species/human-gene-counts.csv`; `rfam-taxonomy.py` adds them to `human.csv`.
 
+## Taxonomic levels and lowest common ancestors
+
+[taxonomic_levels.txt](./domains/taxonomic_levels.txt) is a tab-separated file that gives, for each family, the number of lineages with full region hits and their lowest common ancestor (LCA) within several taxonomic levels, for example to choose the families to search for in a genome of a given species. Its columns are:
+
+- `Rfam_acc` = Rfam accession
+- `Taxa` = number of lineages with full region hits. As in `lineage-counts.csv`, a lineage is a lineage string in the Rfam database, which stops at the genus in most cases, so this is roughly the number of genera. A genus stored under both an older and a current NCBI lineage is counted twice.
+- `LCA` = the lowest common ancestor of all full region hits: the most specific taxon in the NCBI taxonomy that contains all the sequences with hits (`cellular organisms` if they are from more than one domain, `root` if they also include viruses or other sequences, `NA` if there are no hits)
+- `Archaea`, `Bacteria`, `Eukaryota`, `Fungi`, `Metazoa`, `Chordata` and `Viridiplantae` = number of lineages within each of these taxa. Domains, _Fungi_, _Metazoa_ and _Viridiplantae_ are found in the same way as for the group files (including the current NCBI names of renamed taxa), so these counts are the same as in `lineage-counts.csv`.
+- `EnsemblBacteria` (_Archaea_ and _Bacteria_), `EnsemblFungi` (_Fungi_), `EnsemblMetazoa` (_Metazoa_ excluding _Chordata_), `EnsemblPlants` (_Viridiplantae_), `EnsemblProtists` (_Eukaryota_ excluding _Fungi_, _Metazoa_ and _Viridiplantae_) and `EnsemblVertebrates` (_Chordata_) = number of lineages within each of these approximations of the [Ensembl](https://www.ensembl.org) divisions (see below)
+- `LCA_<level>` = the lowest common ancestor of the full region hits within each of the 13 levels above, or `outside <level>` if there are none (`outside Archaea/Bacteria`, `outside Metazoa excluding Chordata`, `outside Eukaryota excluding Fungi/Metazoa/Viridiplantae` and `outside Chordata` for the Ensembl columns)
+- `LCA_taxid` and `LCA_<level>_taxid` = the NCBI taxids of these LCAs (`NA` if there are no hits in the level). Taxon names are not always unique, so use the taxids to identify the LCAs.
+
+The LCAs are computed in the NCBI taxonomy from the taxids of all the sequences with significant full region hits, not from the taxon names in the Rfam lineage strings, which mix older and current NCBI names (e.g. _Proteobacteria_ and _Pseudomonadota_). The NCBI taxonomy is more recent than the Rfam database: taxids that NCBI has since merged are mapped to the current taxid, and deleted taxids are placed at the lowest taxon of their lineage that has a unique name. A lineage is counted in a level by its lineage string, but its taxids are left out of the level's LCA if the NCBI taxonomy places them outside the level. So in a few families a count can be above 0 while the LCA says `outside <level>`: in Rfam 15.1 the archaeon with taxid 745377 has a bacterial lineage string, which gives 7 families a `Bacteria` count of 1 but no bacterial LCA. The file in this repository was made with the NCBI taxonomy of 14 December 2026.
+
+The Ensembl columns approximate the Ensembl divisions by taxonomy. The known differences, from the species lists of Ensembl's REST API in December 2026, are:
+
+- Ensembl Plants includes three red algae (_Chondrus crispus_, _Cyanidioschyzon merolae_ and _Galdieria sulphuraria_), which are counted here in `EnsemblProtists`; 32 families have red algal lineages.
+- Ensembl Metazoa includes amphioxus (_Branchiostoma lanceolatum_, a cephalochordate), which is counted here in `EnsemblVertebrates`; 153 families have cephalochordate lineages. The vertebrate site, like `EnsemblVertebrates`, includes two tunicates (_Ciona intestinalis_ and _Ciona savignyi_), and it also has three reference species from other divisions (_Caenorhabditis elegans_, _Drosophila melanogaster_ and _Saccharomyces cerevisiae_).
+- Ensembl Bacteria also includes Archaea, as `EnsemblBacteria` does. Ensembl Fungi and Ensembl Protists match `EnsemblFungi` and `EnsemblProtists`.
+
 ## Retrieving the data
 
 The latest version of the files can be retrieved directly from GitHub using the following URL format:
 
 - https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/all-domains.csv
 - https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/lineage-counts.csv
+- https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/taxonomic_levels.txt
 - https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/archaea.csv
 - https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/archaea.clanin
 - https://raw.githubusercontent.com/Rfam/rfam-taxonomy/master/domains/bacteria.csv
@@ -231,6 +241,10 @@ pushed to GitHub.
     python rfam-taxonomy.py --precompute-full
     python rfam-taxonomy.py --precompute-seed
 
+    # download the NCBI taxonomy, used for domains/taxonomic_levels.txt
+    # (to data-taxdump/; download it again to use a newer taxonomy)
+    python rfam-taxonomy.py --precompute-taxdump
+
     # after precompute is done, run:
     python rfam-taxonomy.py
 
@@ -248,7 +262,7 @@ pushed to GitHub.
     python rfam-taxonomy.py --seed-threshold 5 --parent-seed-threshold 5 --out-dir domains-seed5
     ```
 
-    By default the files are written to `domains/`, replacing the files in this repository; use `--out-dir` to write them to another directory instead, and `--groups` (e.g. `--groups Viridiplantae,Metazoa,Human`) to write only some groups' `.csv` and `.clanin` files (`all-domains.csv` and `lineage-counts.csv` are always written; the summary only when all groups are). The files in this repository were generated with the defaults.
+    By default the files are written to `domains/`, replacing the files in this repository; use `--out-dir` to write them to another directory instead, and `--groups` (e.g. `--groups Viridiplantae,Metazoa,Human`) to write only some groups' `.csv` and `.clanin` files (`all-domains.csv` and `lineage-counts.csv` are always written; the summary and `taxonomic_levels.txt` only when all groups are). The files in this repository were generated with the defaults.
 
     The gene and pseudogene counts in `human.csv` are read from `data-species/human-gene-counts.csv`, which needs updating when Rfam or the human genome annotation changes (`rfam-taxonomy.py` warns if a family with human hits is missing from it). It is made from four files that must be downloaded first: the GENCODE annotation of all sequence regions (`gencode.vNN.chr_patch_hapl_scaff.annotation.gtf.gz` from https://www.gencodegenes.org/human/), the NCBI RefSeq annotation and assembly report of GRCh38.p14 (`GCF_000001405.40_GRCh38.p14_genomic.gff.gz` and `GCF_000001405.40_GRCh38.p14_assembly_report.txt` from https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/), and the HGNC complete set (`hgnc_complete_set.txt` from https://www.genenames.org/download/archive/). Then run, before `rfam-taxonomy.py` (this takes a few minutes):
 

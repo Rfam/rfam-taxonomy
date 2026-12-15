@@ -162,7 +162,7 @@ TAXONOMIC_LEVELS = [
     'EnsemblMetazoa',      # Metazoa excluding Chordata
     'EnsemblPlants',       # Viridiplantae
     'EnsemblProtists',     # Eukaryota excluding Fungi, Metazoa and Viridiplantae
-    'Ensembl',             # Chordata
+    'EnsemblVertebrates',  # Chordata
 ]
 # NCBI taxids of the taxa that make up each level. A lineage is counted in a level by its lineage
 # string (see get_taxonomic_levels()), but its taxids are used for the level's LCA only if the NCBI
@@ -181,7 +181,7 @@ TAXONOMIC_LEVEL_TAXIDS = {
     'EnsemblMetazoa': [33208],
     'EnsemblPlants': [33090],
     'EnsemblProtists': [2759],
-    'Ensembl': [7711],
+    'EnsemblVertebrates': [7711],
 }
 
 WHITELIST = [
@@ -1006,7 +1006,7 @@ def get_taxonomic_levels(tax_string):
 
     Example:
     'Eukaryota; Metazoa; Chordata; Craniata; ...; Homo' =>
-        {'Eukaryota', 'Metazoa', 'Chordata', 'Ensembl'}
+        {'Eukaryota', 'Metazoa', 'Chordata', 'EnsemblVertebrates'}
     """
     groups = set(get_lineage_groups(tax_string)[1])
     taxa = {token.strip().rstrip('.') for token in tax_string.split(';')}
@@ -1020,7 +1020,7 @@ def get_taxonomic_levels(tax_string):
     if 'Viridiplantae' in levels:
         levels.add('EnsemblPlants')
     if 'Chordata' in levels:
-        levels.add('Ensembl')
+        levels.add('EnsemblVertebrates')
     elif 'Metazoa' in levels:
         levels.add('EnsemblMetazoa')
     elif 'Eukaryota' in levels and not levels & {'Fungi', 'Viridiplantae'}:
@@ -1034,7 +1034,7 @@ def get_lineages(rfam_acc):
     lineage_key()) as in lineage-counts.csv, and the columns of taxonomic_levels.txt each is counted in.
 
     Example:
-    {'Eukaryota; Metazoa; Chordata; ...; Homo': {'Eukaryota', 'Metazoa', 'Chordata', 'Ensembl'}, ...}
+    {'Eukaryota; Metazoa; Chordata; ...; Homo': {'Eukaryota', 'Metazoa', 'Chordata', 'EnsemblVertebrates'}, ...}
     """
     lineages = {}
     with open(os.path.join(DATA_FULL_REGION_PATH, '{}.csv'.format(rfam_acc)), 'r') as f:
@@ -1111,10 +1111,10 @@ def write_taxonomic_levels():
     outside.update({
         'EnsemblBacteria': 'outside Archaea/Bacteria',
         'EnsemblFungi': 'outside Fungi',
-        'EnsemblMetazoa': 'outside Metazoa',
+        'EnsemblMetazoa': 'outside Metazoa excluding Chordata',
         'EnsemblPlants': 'outside Viridiplantae',
-        'EnsemblProtists': 'outside Eukaryota',
-        'Ensembl': 'outside Chordata',
+        'EnsemblProtists': 'outside Eukaryota excluding Fungi/Metazoa/Viridiplantae',
+        'EnsemblVertebrates': 'outside Chordata',
     })
     parents, names, merged, deleted = load_ncbi_taxonomy()
     unique_names = None  # scientific name => taxid, for the names of a single taxon

@@ -1043,15 +1043,22 @@ def get_lineages(rfam_acc):
     return lineages
 
 
-def load_ncbi_taxonomy():
+def check_taxdump():
     """
-    Read the NCBI taxonomy downloaded with --precompute-taxdump: the parent and the scientific name of
-    each taxid, the taxids that NCBI has merged into another one (old => new), and the deleted taxids.
+    Stop with an error if the NCBI taxonomy files (see --precompute-taxdump) are missing.
     """
     missing = [name for name in TAXDUMP_FILES if not os.path.exists(os.path.join(TAXDUMP_PATH, name))]
     if missing:
         raise click.ClickException('{} not found in {}; download the NCBI taxonomy with '
                                    '--precompute-taxdump'.format(', '.join(missing), TAXDUMP_PATH))
+
+
+def load_ncbi_taxonomy():
+    """
+    Read the NCBI taxonomy downloaded with --precompute-taxdump: the parent and the scientific name of
+    each taxid, the taxids that NCBI has merged into another one (old => new), and the deleted taxids.
+    """
+    check_taxdump()
 
     def rows(name):
         with open(os.path.join(TAXDUMP_PATH, name), 'r') as f:
@@ -1268,6 +1275,8 @@ def main(precompute_seed, precompute_full, precompute_taxdump, cutoff, full_thre
         precompute_taxonomic_information('full')
     if precompute_taxdump:
         precompute_taxdump()
+    if groups is None:
+        check_taxdump()  # before writing any file
 
     families = get_rfam_families()
     check_curated_lists([family['rfam_acc'] for family in families])

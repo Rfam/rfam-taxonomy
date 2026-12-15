@@ -15,14 +15,21 @@ limitations under the License.
 import os
 import csv
 import re
+import tarfile
+import urllib.request
+from datetime import date
 import click
 
-from scripts.rfam_db import get_rfam_families, get_taxonomy_info, get_clan_membership, get_species_counts
+from scripts.rfam_db import (get_rfam_families, get_taxonomy_info, get_clan_membership, get_species_counts,
+                             get_family_taxids)
 
 
 DATA_SEED_PATH = 'data-seed'
 DATA_FULL_REGION_PATH = 'data-full-region'
 DATA_SPECIES_PATH = 'data-species'  # gene counts for species files (see SPECIES)
+TAXDUMP_PATH = 'data-taxdump'  # NCBI taxonomy, for the lowest common ancestors in taxonomic_levels.txt
+TAXDUMP_URL = 'https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz'
+TAXDUMP_FILES = ['nodes.dmp', 'names.dmp', 'merged.dmp', 'delnodes.dmp']
 OUTPUT_DIR = 'domains'  # where output files are written; set with --out-dir
 
 # Domains (top-level biological domains)
@@ -157,6 +164,25 @@ TAXONOMIC_LEVELS = [
     'EnsemblProtists',     # Eukaryota excluding Fungi, Metazoa and Viridiplantae
     'Ensembl',             # Chordata
 ]
+# NCBI taxids of the taxa that make up each level. A lineage is counted in a level by its lineage
+# string (see get_taxonomic_levels()), but its taxids are used for the level's LCA only if the NCBI
+# taxonomy also places them in one of these taxa. A few lineage strings in the Rfam database disagree
+# with the NCBI taxonomy (e.g. in Rfam 15.1 the archaeon with taxid 745377 has a bacterial lineage).
+TAXONOMIC_LEVEL_TAXIDS = {
+    'Archaea': [2157],
+    'Bacteria': [2],
+    'Eukaryota': [2759],
+    'Fungi': [4751],
+    'Metazoa': [33208],
+    'Chordata': [7711],
+    'Viridiplantae': [33090],
+    'EnsemblBacteria': [2157, 2],
+    'EnsemblFungi': [4751],
+    'EnsemblMetazoa': [33208],
+    'EnsemblPlants': [33090],
+    'EnsemblProtists': [2759],
+    'Ensembl': [7711],
+}
 
 WHITELIST = [
     'RF00001', # 5S
@@ -280,6 +306,21 @@ def precompute_taxonomic_information(analysis_type):
             for row in get_taxonomy_info(family['rfam_acc'], analysis_type):
                 csvwriter = csv.writer(csvfile)
                 csvwriter.writerow(row)
+    print('Done')
+
+
+def precompute_taxdump():
+    """
+    Download the NCBI taxonomy files used to compute the lowest common ancestors in
+    taxonomic_levels.txt (TAXDUMP_FILES, from TAXDUMP_URL) to TAXDUMP_PATH.
+    """
+    print('Downloading the NCBI taxonomy from {}'.format(TAXDUMP_URL))
+    os.makedirs(TAXDUMP_PATH, exist_ok=True)
+    filename, _ = urllib.request.urlretrieve(TAXDUMP_URL)
+    with tarfile.open(filename) as tar:
+        for name in TAXDUMP_FILES:
+            tar.extract(name, TAXDUMP_PATH)
+    os.remove(filename)
     print('Done')
 
 
@@ -990,43 +1031,69 @@ def get_taxonomic_levels(tax_string):
 def get_lineages(rfam_acc):
     """
     Return the lineages with full region hits for a family, identified by lineage string (see
-    lineage_key()) as in lineage-counts.csv: for each, its list of taxa and the columns of
-    taxonomic_levels.txt it is counted in.
+    lineage_key()) as in lineage-counts.csv, and the columns of taxonomic_levels.txt each is counted in.
 
     Example:
-    {'Eukaryota; Metazoa; Chordata; ...; Homo': (['Eukaryota', 'Metazoa', 'Chordata', ...],
-                                                 {'Eukaryota', 'Metazoa', 'Chordata', 'Ensembl'})}
+    {'Eukaryota; Metazoa; Chordata; ...; Homo': {'Eukaryota', 'Metazoa', 'Chordata', 'Ensembl'}, ...}
     """
     lineages = {}
     with open(os.path.join(DATA_FULL_REGION_PATH, '{}.csv'.format(rfam_acc)), 'r') as f:
         for tax_string, _, _ in csv.reader(f):
-            key = lineage_key(tax_string)
-            if key in lineages:
-                continue
-            taxa = [taxon.strip() for taxon in key.split(';')]
-            taxa = [taxon for taxon in taxa if taxon]
-            if taxa and taxa[-1] in DOMAINS:
-                taxa.reverse() # a few lineages are stored from species to domain
-            lineages[key] = (taxa, get_taxonomic_levels(tax_string))
+            lineages[lineage_key(tax_string)] = get_taxonomic_levels(tax_string)
     return lineages
 
 
-def get_lca(lineages, default):
+def load_ncbi_taxonomy():
     """
-    Find the lowest common ancestor, i.e. the most specific taxon found in all
-    lineages. Rfam lineages do not always list the same intermediate ranks, so
-    the shared taxa are compared instead of the leading part of the lineages.
+    Read the NCBI taxonomy downloaded with --precompute-taxdump: the parent and the scientific name of
+    each taxid, the taxids that NCBI has merged into another one (old => new), and the deleted taxids.
     """
-    if not lineages:
-        return default
-    shared = set(lineages[0]).intersection(*lineages[1:])
-    for taxon in reversed(lineages[0]):
-        # 'environmental samples' occurs under many unrelated taxa
-        if taxon in shared and taxon != 'environmental samples':
-            return taxon
-    if all(lineage[0] in ['Archaea', 'Bacteria', 'Eukaryota'] for lineage in lineages):
-        return 'cellular organisms'
-    return 'root'
+    missing = [name for name in TAXDUMP_FILES if not os.path.exists(os.path.join(TAXDUMP_PATH, name))]
+    if missing:
+        raise click.ClickException('{} not found in {}; download the NCBI taxonomy with '
+                                   '--precompute-taxdump'.format(', '.join(missing), TAXDUMP_PATH))
+
+    def rows(name):
+        with open(os.path.join(TAXDUMP_PATH, name), 'r') as f:
+            for line in f:
+                yield line.rstrip('\t|\n').split('\t|\t')
+
+    parents = {int(row[0]): int(row[1]) for row in rows('nodes.dmp')}
+    names = {int(row[0]): row[1] for row in rows('names.dmp') if row[3] == 'scientific name'}
+    merged = {int(row[0]): int(row[1]) for row in rows('merged.dmp')}
+    deleted = {int(row[0]) for row in rows('delnodes.dmp')}
+    return parents, names, merged, deleted
+
+
+def in_taxa(taxid, taxa, parents):
+    """
+    Return True if taxid is one of taxa or a descendant of one of them in the NCBI taxonomy.
+    """
+    while taxid not in taxa and parents[taxid] != taxid:
+        taxid = parents[taxid]
+    return taxid in taxa
+
+
+def get_lca(taxids, parents):
+    """
+    Return the lowest common ancestor (LCA) of taxids in the NCBI taxonomy, i.e. the most specific
+    taxon that contains all of them (parents: taxid => parent taxid; the root is its own parent),
+    or None if there are no taxids.
+    """
+    path = None  # from the LCA so far up to the root
+    for taxid in taxids:
+        if path is None:
+            path = [taxid]
+            while parents[path[-1]] != path[-1]:
+                path.append(parents[path[-1]])
+            on_path = set(path)
+            continue
+        while taxid not in on_path:
+            taxid = parents[taxid]
+        if taxid != path[0]:
+            path = path[path.index(taxid):]
+            on_path = set(path)
+    return path[0] if path else None
 
 
 def write_taxonomic_levels():
@@ -1034,6 +1101,11 @@ def write_taxonomic_levels():
     Generate a file with the number of lineages observed at different taxonomic
     levels (including Chordata) and the lowest common ancestor (LCA)
     of each family, based on the full region hits.
+
+    The counts are lineages, as in lineage-counts.csv. The LCAs are computed in the NCBI taxonomy
+    (see --precompute-taxdump) from the taxids of all the sequences with full region hits, not from
+    the lineage strings, whose taxon names mix NCBI's old and new names (e.g. Proteobacteria and
+    Pseudomonadota), nor from the one representative taxid per lineage in the data files.
     """
     outside = {level: 'outside ' + level for level in TAXONOMIC_LEVELS}
     outside.update({
@@ -1044,27 +1116,108 @@ def write_taxonomic_levels():
         'EnsemblProtists': 'outside Eukaryota',
         'Ensembl': 'outside Chordata',
     })
+    parents, names, merged, deleted = load_ncbi_taxonomy()
+    unique_names = None  # scientific name => taxid, for the names of a single taxon
+    found = {'merged': set(), 'deleted': set(), 'not found': set(), 'placed by name': set()}
+    outside_level = set()  # (taxid, level) left out of a level's LCA, see TAXONOMIC_LEVEL_TAXIDS
+
+    def resolve(taxid, tax_string):
+        """
+        Return the taxid in the NCBI taxonomy for a taxid of the Rfam database: itself, the taxid it
+        was merged into, or, if it was deleted or is not found, the lowest taxon of its lineage string
+        whose scientific name is unique (None if there is none).
+        """
+        nonlocal unique_names
+        if taxid in parents:
+            return taxid
+        if taxid in merged:
+            found['merged'].add(taxid)
+            return merged[taxid]
+        found['deleted' if taxid in deleted else 'not found'].add(taxid)
+        if unique_names is None:
+            counts = {}
+            for name in names.values():
+                counts[name] = counts.get(name, 0) + 1
+            unique_names = {name: t for t, name in names.items() if counts[name] == 1}
+        taxa = [taxon.strip() for taxon in lineage_key(tax_string).split(';')]
+        if taxa[-1] in DOMAINS:
+            taxa.reverse() # a few lineages are stored from species to domain
+        for taxon in reversed(taxa):
+            if taxon in unique_names:
+                found['placed by name'].add(taxid)
+                return unique_names[taxon]
+        return None
+
+    family_taxids = get_family_taxids()
+    mismatched = []
     filename = os.path.join(OUTPUT_DIR, TAXONOMIC_LEVELS_FILE)
     with open(filename, 'w') as f_out:
         csvwriter = csv.writer(f_out, delimiter='\t', lineterminator='\n')
         csvwriter.writerow(['Rfam_acc', 'Taxa', 'LCA'] + TAXONOMIC_LEVELS +
-                           ['LCA_' + level for level in TAXONOMIC_LEVELS])
+                           ['LCA_' + level for level in TAXONOMIC_LEVELS] +
+                           ['LCA_taxid'] + ['LCA_{}_taxid'.format(level) for level in TAXONOMIC_LEVELS])
         for family in get_rfam_families():
-            lineages = list(get_lineages(family['rfam_acc']).values())
+            rfam_acc = family['rfam_acc']
+            lineages = get_lineages(rfam_acc)
+            # taxids of each lineage, resolved in the NCBI taxonomy
+            lineage_taxids = {}
+            for taxid, tax_string in family_taxids.get(rfam_acc, []):
+                lineage_taxids.setdefault(lineage_key(tax_string), set()).add(resolve(taxid, tax_string))
+            if set(lineage_taxids) != set(lineages):
+                mismatched.append(rfam_acc)
+            # LCA of each lineage, then of the lineages in each level
+            lineage_lca = {key: get_lca((taxid for taxid in taxids if taxid is not None), parents)
+                           for key, taxids in lineage_taxids.items() if key in lineages}
+            lcas = [get_lca((lca for lca in lineage_lca.values() if lca is not None), parents)]
             counts = []
-            lcas = []
             for level in TAXONOMIC_LEVELS:
-                subset = [taxa for taxa, levels in lineages if level in levels]
-                counts.append(len(subset))
-                lcas.append(get_lca(subset, outside[level]))
-            all_taxa = [taxa for taxa, _ in lineages]
-            csvwriter.writerow([family['rfam_acc'], len(lineages), get_lca(all_taxa, 'NA')] + counts + lcas)
+                keys = [key for key, levels in lineages.items() if level in levels]
+                counts.append(len(keys))
+                level_taxa = set(TAXONOMIC_LEVEL_TAXIDS[level])
+                level_lcas = []
+                for key in keys:
+                    lca = lineage_lca.get(key)
+                    if lca is None:
+                        continue
+                    if not in_taxa(lca, level_taxa, parents):
+                        # use only the lineage's taxids that NCBI also places in the level
+                        taxids = [taxid for taxid in lineage_taxids[key] if taxid is not None]
+                        outside_level.update((taxid, level) for taxid in taxids
+                                             if not in_taxa(taxid, level_taxa, parents))
+                        lca = get_lca((taxid for taxid in taxids if in_taxa(taxid, level_taxa, parents)),
+                                      parents)
+                        if lca is None:
+                            continue
+                    level_lcas.append(lca)
+                lcas.append(get_lca(level_lcas, parents))
+            defaults = ['NA'] + [outside[level] for level in TAXONOMIC_LEVELS]
+            lca_names = [names[lca] if lca is not None else default for lca, default in zip(lcas, defaults)]
+            lca_taxids = [lca if lca is not None else 'NA' for lca in lcas]
+            csvwriter.writerow([rfam_acc, len(lineages), lca_names[0]] + counts + lca_names[1:] + lca_taxids)
     print("  Created {}".format(filename))
+    print("  NCBI taxonomy: {} (nodes.dmp of {})".format(
+        TAXDUMP_PATH, date.fromtimestamp(os.path.getmtime(os.path.join(TAXDUMP_PATH, 'nodes.dmp')))))
+    print("  Taxids with full region hits not in the NCBI taxonomy: {} merged into another taxid, "
+          "{} deleted, {} not found; {} of the deleted or not found placed at a taxon of their lineage, "
+          "{} left out".format(len(found['merged']), len(found['deleted']), len(found['not found']),
+                               len(found['placed by name']),
+                               len(found['deleted'] | found['not found']) - len(found['placed by name'])))
+    if outside_level:
+        print("  Taxids left out of a level's LCA because the NCBI taxonomy places them outside the level "
+              "(see TAXONOMIC_LEVEL_TAXIDS): {}".format(', '.join(
+                  '{} ({})'.format(taxid, level) for taxid, level in sorted(outside_level))))
+    if mismatched:
+        print("  Warning: for {} families ({}), the lineages of the taxids in the database differ from "
+              "the lineages in {}; run --precompute-full again".format(
+                  len(mismatched), ', '.join(mismatched[:5]) + (', ...' if len(mismatched) > 5 else ''),
+                  DATA_FULL_REGION_PATH))
 
 
 @click.command(context_settings={'help_option_names': ['-h', '--help']})
 @click.option('--precompute-seed', is_flag=True, required=False, help='Store seed data files')
 @click.option('--precompute-full', is_flag=True, required=False, help='Store full data files')
+@click.option('--precompute-taxdump', is_flag=True, required=False,
+              help=f'Download the NCBI taxonomy to {TAXDUMP_PATH}, used for taxonomic_levels.txt')
 @click.option('--cutoff', required=False, default=DOMAIN_CUTOFF, type=click.IntRange(51, 100),
               help='Minimum percent of hits from one group (51-100)')
 @click.option('--full-threshold', required=False, default=SUBGROUP_THRESHOLD,
@@ -1092,9 +1245,10 @@ def write_taxonomic_levels():
 @click.option('--groups', required=False, default=None,
               help='Comma-separated groups or species whose .csv and .clanin files to write, e.g. '
                    'Viridiplantae,Metazoa,Human (default: all). all-domains.csv and lineage-counts.csv '
-                   'are always written; the summary (Readme.md) is written only for all groups')
-def main(precompute_seed, precompute_full, cutoff, full_threshold, presence_threshold,
-         presence_min_taxa, seed_threshold, parent_seed_threshold, out_dir, groups):
+                   'are always written; the summary (Readme.md) and taxonomic_levels.txt are written '
+                   'only for all groups')
+def main(precompute_seed, precompute_full, precompute_taxdump, cutoff, full_threshold,
+         presence_threshold, presence_min_taxa, seed_threshold, parent_seed_threshold, out_dir, groups):
     global OUTPUT_DIR
     OUTPUT_DIR = out_dir
     os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -1112,6 +1266,8 @@ def main(precompute_seed, precompute_full, cutoff, full_threshold, presence_thre
         precompute_taxonomic_information('seed')
     if precompute_full:
         precompute_taxonomic_information('full')
+    if precompute_taxdump:
+        precompute_taxdump()
 
     families = get_rfam_families()
     check_curated_lists([family['rfam_acc'] for family in families])
@@ -1122,7 +1278,10 @@ def main(precompute_seed, precompute_full, cutoff, full_threshold, presence_thre
 
     write_output_files(data, cutoff, full_threshold, presence_threshold, presence_min_taxa,
                        seed_threshold, parent_seed_threshold, groups)
-    write_taxonomic_levels()
+    # Like the summary, taxonomic_levels.txt describes all families, so skip it when only some
+    # group files are written
+    if groups is None:
+        write_taxonomic_levels()
 
     # Generate domain-specific clanin files from database
     generate_clanin_files(groups)

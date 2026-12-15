@@ -138,7 +138,10 @@ SUBGROUP_SYNONYMS = {
     'Orthoherpesviridae': 'Herpesviridae',
 }
 
-TAXONOMIC_LEVELS_FILE = 'domains/taxonomic_levels.txt'
+TAXONOMIC_LEVELS_FILE = 'taxonomic_levels.txt'  # written to OUTPUT_DIR
+# Columns of taxonomic_levels.txt: the number of lineages with full region hits, and their lowest
+# common ancestor, within each of these levels. The Ensembl columns approximate the Ensembl divisions
+# by taxonomy (see the Readme).
 TAXONOMIC_LEVELS = [
     'Archaea',
     'Bacteria',
@@ -147,6 +150,12 @@ TAXONOMIC_LEVELS = [
     'Metazoa',
     'Chordata',
     'Viridiplantae',
+    'EnsemblBacteria',     # Archaea and Bacteria
+    'EnsemblFungi',        # Fungi
+    'EnsemblMetazoa',      # Metazoa excluding Chordata
+    'EnsemblPlants',       # Viridiplantae
+    'EnsemblProtists',     # Eukaryota excluding Fungi, Metazoa and Viridiplantae
+    'Ensembl',             # Chordata
 ]
 
 WHITELIST = [
@@ -339,6 +348,14 @@ def get_taxonomic_distribution(rfam_acc, DATA_PATH, exclude_unclassified=False):
         for domain in ALL_GROUPS:
             data[domain] = round(data[domain]*100.0/total, 2)
     return data
+
+
+def lineage_key(tax_string):
+    """
+    Return the lineage string used to identify a lineage, without its trailing period: the database
+    stores some lineages both with and without one (e.g. '...; Pseudomonas.' and '...; Pseudomonas').
+    """
+    return tax_string.rstrip('. ')
 
 
 def get_group_taxa(rfam_acc):
@@ -940,25 +957,57 @@ def generate_clanin_files(groups=None):
     print("Done generating clanin files")
 
 
-def get_lineages(rfam_acc, DATA_PATH):
+def get_taxonomic_levels(tax_string):
     """
-    Get a list of lineages for a family, each lineage is a list of taxa.
+    Return the columns of taxonomic_levels.txt (TAXONOMIC_LEVELS) that a lineage is counted in.
+    Domains and subgroups are found with get_lineage_groups(), as for the group files, so the counts
+    agree with lineage-counts.csv; Chordata is the only level that is not a group.
 
     Example:
-    [['Eukaryota', 'Metazoa', 'Chordata', 'Craniata', 'Vertebrata', ...], ...]
+    'Eukaryota; Metazoa; Chordata; Craniata; ...; Homo' =>
+        {'Eukaryota', 'Metazoa', 'Chordata', 'Ensembl'}
     """
-    lineages = []
-    seen = set()
-    with open(os.path.join(DATA_PATH, '{}.csv'.format(rfam_acc)), 'r') as f:
-        for row in csv.reader(f):
-            taxa = [taxon.strip() for taxon in row[0].rstrip('. ').split(';')]
+    groups = set(get_lineage_groups(tax_string)[1])
+    taxa = {token.strip().rstrip('.') for token in tax_string.split(';')}
+    if 'Metazoa' in groups and 'Chordata' in taxa:
+        groups.add('Chordata')
+    levels = {level for level in TAXONOMIC_LEVELS if level in groups}
+    if levels & {'Archaea', 'Bacteria'}:
+        levels.add('EnsemblBacteria')
+    if 'Fungi' in levels:
+        levels.add('EnsemblFungi')
+    if 'Viridiplantae' in levels:
+        levels.add('EnsemblPlants')
+    if 'Chordata' in levels:
+        levels.add('Ensembl')
+    elif 'Metazoa' in levels:
+        levels.add('EnsemblMetazoa')
+    elif 'Eukaryota' in levels and not levels & {'Fungi', 'Viridiplantae'}:
+        levels.add('EnsemblProtists')
+    return levels
+
+
+def get_lineages(rfam_acc):
+    """
+    Return the lineages with full region hits for a family, identified by lineage string (see
+    lineage_key()) as in lineage-counts.csv: for each, its list of taxa and the columns of
+    taxonomic_levels.txt it is counted in.
+
+    Example:
+    {'Eukaryota; Metazoa; Chordata; ...; Homo': (['Eukaryota', 'Metazoa', 'Chordata', ...],
+                                                 {'Eukaryota', 'Metazoa', 'Chordata', 'Ensembl'})}
+    """
+    lineages = {}
+    with open(os.path.join(DATA_FULL_REGION_PATH, '{}.csv'.format(rfam_acc)), 'r') as f:
+        for tax_string, _, _ in csv.reader(f):
+            key = lineage_key(tax_string)
+            if key in lineages:
+                continue
+            taxa = [taxon.strip() for taxon in key.split(';')]
             taxa = [taxon for taxon in taxa if taxon]
-            if taxa[-1] in TAXONOMIC_LEVELS[:3]:
+            if taxa and taxa[-1] in DOMAINS:
                 taxa.reverse() # a few lineages are stored from species to domain
-            # the same lineage can be stored with and without a trailing period
-            if tuple(taxa) not in seen:
-                seen.add(tuple(taxa))
-                lineages.append(taxa)
+            lineages[key] = (taxa, get_taxonomic_levels(tax_string))
     return lineages
 
 
@@ -975,7 +1024,7 @@ def get_lca(lineages, default):
         # 'environmental samples' occurs under many unrelated taxa
         if taxon in shared and taxon != 'environmental samples':
             return taxon
-    if all(lineage[0] in TAXONOMIC_LEVELS[:3] for lineage in lineages):
+    if all(lineage[0] in ['Archaea', 'Bacteria', 'Eukaryota'] for lineage in lineages):
         return 'cellular organisms'
     return 'root'
 
@@ -986,40 +1035,31 @@ def write_taxonomic_levels():
     levels (including Chordata) and the lowest common ancestor (LCA)
     of each family, based on the full region hits.
     """
-    def within(*levels):
-        return lambda lineage: any(level in lineage for level in levels)
-
-    def protists(lineage):
-        return 'Eukaryota' in lineage and not within('Fungi', 'Metazoa', 'Viridiplantae')(lineage)
-
-    def non_chordate_metazoa(lineage):
-        return 'Metazoa' in lineage and 'Chordata' not in lineage
-
-    # column name, lineage filter, LCA label if no lineages are found
-    levels = [(level, within(level), 'outside ' + level) for level in TAXONOMIC_LEVELS]
-    levels += [
-        ('EnsemblBacteria', within('Archaea', 'Bacteria'), 'outside Archaea/Bacteria'),
-        ('EnsemblFungi', within('Fungi'), 'outside Fungi'),
-        ('EnsemblMetazoa', non_chordate_metazoa, 'outside Metazoa'),
-        ('EnsemblPlants', within('Viridiplantae'), 'outside Viridiplantae'),
-        ('EnsemblProtists', protists, 'outside Eukaryota'),
-        ('Ensembl', within('Chordata'), 'outside Chordata'),
-    ]
-    names = [name for name, _, _ in levels]
-
-    with open(TAXONOMIC_LEVELS_FILE, 'w') as f_out:
+    outside = {level: 'outside ' + level for level in TAXONOMIC_LEVELS}
+    outside.update({
+        'EnsemblBacteria': 'outside Archaea/Bacteria',
+        'EnsemblFungi': 'outside Fungi',
+        'EnsemblMetazoa': 'outside Metazoa',
+        'EnsemblPlants': 'outside Viridiplantae',
+        'EnsemblProtists': 'outside Eukaryota',
+        'Ensembl': 'outside Chordata',
+    })
+    filename = os.path.join(OUTPUT_DIR, TAXONOMIC_LEVELS_FILE)
+    with open(filename, 'w') as f_out:
         csvwriter = csv.writer(f_out, delimiter='\t', lineterminator='\n')
-        csvwriter.writerow(['Rfam_acc', 'Taxa', 'LCA'] + names + ['LCA_' + name for name in names])
+        csvwriter.writerow(['Rfam_acc', 'Taxa', 'LCA'] + TAXONOMIC_LEVELS +
+                           ['LCA_' + level for level in TAXONOMIC_LEVELS])
         for family in get_rfam_families():
-            lineages = get_lineages(family['rfam_acc'], DATA_FULL_REGION_PATH)
+            lineages = list(get_lineages(family['rfam_acc']).values())
             counts = []
             lcas = []
-            for _, is_within, outside in levels:
-                subset = [lineage for lineage in lineages if is_within(lineage)]
+            for level in TAXONOMIC_LEVELS:
+                subset = [taxa for taxa, levels in lineages if level in levels]
                 counts.append(len(subset))
-                lcas.append(get_lca(subset, outside))
-            csvwriter.writerow([family['rfam_acc'], len(lineages), get_lca(lineages, 'NA')] + counts + lcas)
-    print("Created {}".format(TAXONOMIC_LEVELS_FILE))
+                lcas.append(get_lca(subset, outside[level]))
+            all_taxa = [taxa for taxa, _ in lineages]
+            csvwriter.writerow([family['rfam_acc'], len(lineages), get_lca(all_taxa, 'NA')] + counts + lcas)
+    print("  Created {}".format(filename))
 
 
 @click.command(context_settings={'help_option_names': ['-h', '--help']})

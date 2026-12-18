@@ -3,6 +3,7 @@
 ENV/*
 data-seed/*
 data-full-region/*
+data-taxdump/*
 .idea
 DEVELOPMENT.md
 Rfam.clanin

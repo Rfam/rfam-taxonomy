@@ -75,6 +75,30 @@ def get_taxonomy_info(rfam_acc, analysis_type):
     return data
 
 
+def get_family_taxids():
+    """
+    Return the NCBI taxids of the sequences with significant full region hits to each family,
+    with their lineage strings.
+
+    Example: {'RF00001': [(9606, 'Eukaryota; Metazoa; Chordata; ...; Homo.'), ...], ...}
+    """
+    taxids = {}
+    connection = get_connection()
+    try:
+        with connection.cursor() as cursor:
+            sql = """
+            SELECT t1.rfam_acc, t1.ncbi_id, t2.tax_string
+            FROM family_ncbi t1, taxonomy t2
+            WHERE t1.ncbi_id = t2.ncbi_id
+            """
+            cursor.execute(sql)
+            for result in cursor.fetchall():
+                taxids.setdefault(result['rfam_acc'], []).append((result['ncbi_id'], result['tax_string']))
+    finally:
+        connection.close()
+    return taxids
+
+
 def get_clan_membership():
     """
     Retrieve clan membership information from Rfam database.

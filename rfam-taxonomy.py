@@ -193,6 +193,8 @@ GROUP_EXCLUDE = {
         'RF00254', # mir-16: animal miRNA; alveolate hits are weak (best E-value 0.02), near the GA threshold
         'RF00782', # MIR480: plant miRNA; alveolate hits are weak (best 37.0 bits, GA 35.0)
         'RF00013', # 6S: bacterial RNA; its alveolate hits are in Symbiodiniaceae assemblies, likely bacterial contamination
+        'RF00133', # SNORD33: its 3 alveolate lineages are all Plasmodium (Laverania), stored under old and new lineage strings
+        'RF00560', # SNORA17: its 3 alveolate lineages are 2 genera (Symbiodinium under old and new lineage strings)
     ],
     # Plant families with no animal seed sequence, whose animal hits are all within 15 bits of GA.
     # The hits are scattered across unrelated animals; several are in plant-feeding insects (plant

@@ -12,7 +12,7 @@ The number of Rfam families and clans for each group (number of lines in .csv / 
     263 / 12   viruses
     157 / 22   fungi
     145 / 7    actinobacteria
-    136 / 9    alveolata
+    134 / 9    alveolata
     127 / 7    archaea
     120 / 1    unclassified sequences
     100 / 5    euryarchaeota

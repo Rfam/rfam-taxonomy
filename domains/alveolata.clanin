@@ -1,6 +1,7 @@
 CL00001 tmRNA tRNA tRNA-Sec
 CL00002 RNaseP_bact_a RNaseP_nuc RNase_MRP RNase_P
 CL00003 Metazoa_SRP Plant_SRP Protozoa_SRP
+CL00009 U6 U6atac
 CL00051 SNORD36 snosnR61
 CL00100 ACEA_U3 U3
 CL00111 SSU_rRNA_bacteria SSU_rRNA_eukarya SSU_rRNA_microsporidia

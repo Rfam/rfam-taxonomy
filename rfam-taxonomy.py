@@ -309,7 +309,7 @@ def precompute_taxonomic_information(analysis_type):
     print('Done')
 
 
-def precompute_taxdump():
+def download_taxdump():
     """
     Download the NCBI taxonomy files used to compute the lowest common ancestors in
     taxonomic_levels.txt (TAXDUMP_FILES, from TAXDUMP_URL) to TAXDUMP_PATH.
@@ -1274,7 +1274,7 @@ def main(precompute_seed, precompute_full, precompute_taxdump, cutoff, full_thre
     if precompute_full:
         precompute_taxonomic_information('full')
     if precompute_taxdump:
-        precompute_taxdump()
+        download_taxdump()
     if groups is None:
         check_taxdump()  # before writing any file
 

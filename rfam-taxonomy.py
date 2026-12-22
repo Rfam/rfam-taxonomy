@@ -191,7 +191,6 @@ GROUP_EXCLUDE = {
     ],
     'Alveolata': [
         'RF00254', # mir-16: animal miRNA; alveolate hits are weak (best E-value 0.02), near the GA threshold
-        'RF00782', # MIR480: plant miRNA; alveolate hits are weak (best 37.0 bits, GA 35.0)
         'RF00013', # 6S: bacterial RNA; its alveolate hits are in Symbiodiniaceae assemblies, likely bacterial contamination
         'RF00133', # SNORD33: its 3 alveolate lineages are all Plasmodium (Laverania), stored under old and new lineage strings
         'RF00560', # SNORA17: its 3 alveolate lineages are 2 genera (Symbiodinium under old and new lineage strings)
@@ -204,8 +203,6 @@ GROUP_EXCLUDE = {
         'RF00318', # snoZ175: plant C/D box snoRNA; animal hit is weak (45.0 bits, GA 43.0)
         'RF00704', # MIR397: plant miRNA; animal hits are weak (best 58.1 bits, GA 55.0)
         'RF00721', # MIR475: plant miRNA; animal hits are weak (best 75.7 bits, GA 70.0)
-        'RF00779', # MIR474: plant miRNA; animal hits are weak (best 57.6 bits, GA 48.0)
-        'RF00782', # MIR480: plant miRNA; animal hits are weak (best 43.5 bits, GA 35.0)
         'RF00845', # MIR158: plant miRNA; animal hits are weak (best 68.0 bits, GA 67.0)
         'RF02721', # sca_ncR26: plant scaRNA; animal hits are weak (best 42.5 bits, GA 37.0)
         'RF03496', # MIR2086: plant miRNA; animal hit is weak (52.6 bits, GA 50.0)

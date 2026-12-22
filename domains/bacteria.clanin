@@ -1,4 +1,4 @@
-CL00001 alpha_tmRNA beta_tmRNA cyano_tmRNA tmRNA tRNA tRNA-Sec
+CL00001 alpha_tmRNA beta_tmRNA cyano_tmRNA tmRNA tmRNA_permuted tRNA tRNA-Sec
 CL00002 RNaseP_bact_a RNaseP_bact_b
 CL00003 Bacteria_large_SRP Bacteria_small_SRP Bacteroidales_small_SRP
 CL00011 GlmY_tke1 GlmZ_SraJ
@@ -7,7 +7,7 @@ CL00014 CRISPR-DR14 CRISPR-DR2 CRISPR-DR4 CRISPR-DR43 CRISPR-DR66
 CL00015 CRISPR-DR5 CRISPR-DR63 CRISPR-DR7
 CL00016 FinP traJ_5
 CL00101 AdoCbl AdoCbl-II Cobalamin
-CL00102 group-II-D1D4-1 group-II-D1D4-2 group-II-D1D4-3 group-II-D1D4-4 group-II-D1D4-5 group-II-D1D4-6 group-II-D1D4-7
+CL00102 group-II-D1D4-1 group-II-D1D4-2 group-II-D1D4-3 group-II-D1D4-4 group-II-D1D4-5 group-II-D1D4-6 group-II-D1D4-7 Intron_gpII Intron_gpII_CP
 CL00105 SdsR_RyeB SraC_RyeA
 CL00106 CsrB CsrC McaS PrrB_RsmZ RsmV RsmW rsmX RsmY TwoAYGGAY Ysr186_sR026_CsrC
 CL00108 ar15 suhB
@@ -24,3 +24,9 @@ CL00125 Glycine glycine-GGAnGA
 CL00126 c-di-GMP-I c-di-GMP-I-GGC c-di-GMP-I-UAU
 CL00127 c-di-GMP-II c-di-GMP-II-GAG c-di-GMP-II-GCG
 CL00128 C4 c4-2 c4-a1b1
+CL00156 Flavi_TBFV_xrRNA Flavi_xrRNA_1a Flavi_xrRNA_1b Flavi_xrRNA_2
+CL00157 Bridge-IS110-1 sX15
+CL00158 Bridge-IS1111-1 Bridge-IS1111-2 Bridge-IS1111-3
+CL00160 ANTAR_eut ANTAR_nirB ANTAR_nrt ANTAR_N_Clostridia
+CL00161 mini-NAD-II-1 mini-NAD-II-2
+CL00162 RAGATH-18 TnpB_omegaRNA Transposase-2

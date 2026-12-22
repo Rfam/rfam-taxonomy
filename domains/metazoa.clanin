@@ -54,6 +54,7 @@ CL00093 mir-182 mir-183 mir-228 mir-263
 CL00094 mir-216 mir-283
 CL00095 mir-279 mir-996
 CL00096 mir-290 mir-302 miR-430 mir-515
+CL00102 group-II-D1D4-7 Intron_gpII
 CL00103 SNORD11 SNORD11B
 CL00110 mir-19 mir-363
 CL00111 SSU_rRNA_bacteria SSU_rRNA_eukarya SSU_rRNA_microsporidia
@@ -70,3 +71,4 @@ CL00146 mir-8791 mir-8799
 CL00147 mir-574 mir-9201
 CL00148 let-7 mir-3596
 CL00149 mir-1197 mir-154 mir-329 mir-3578 mir-368 mir-379 mir-485 mir-889
+CL00156 Flavi_TBFV_xrRNA Flavi_xrRNA_2

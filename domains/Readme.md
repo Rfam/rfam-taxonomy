@@ -2,100 +2,101 @@
 
 ```
 The number of Rfam families and clans for each group (number of lines in .csv / .clanin files):
-   2739 / 118  eukaryota
-   1944 / 72   metazoa
-   1143 / 26   bacteria
-   1079 / 44   human
-    665 / 14   proteobacteria
-    555 / 24   viridiplantae
-    377 / 15   firmicutes
-    263 / 12   viruses
-    157 / 22   fungi
-    145 / 7    actinobacteria
-    134 / 9    alveolata
-    127 / 7    archaea
-    120 / 1    unclassified sequences
-    100 / 5    euryarchaeota
-     77 / 5    bacteroidetes
-     69 / 2    cyanobacteria
+   2819 / 121  eukaryota
+   2007 / 74   metazoa
+   1167 / 32   bacteria
+   1106 / 45   human
+    683 / 17   proteobacteria
+    571 / 25   viridiplantae
+    387 / 17   firmicutes
+    276 / 14   viruses
+    158 / 23   fungi
+    149 / 8    actinobacteria
+    133 / 9    alveolata
+    130 / 7    archaea
+    121 / 1    unclassified sequences
+    101 / 5    euryarchaeota
+     80 / 5    bacteroidetes
+     76 / 3    cyanobacteria
      49 / 2    herpesviridae
+     48 / 3    crenarchaeota
      46 / 8    amoebozoa
-     46 / 3    crenarchaeota
-     41 / 10   stramenopiles
-     36 / 4    flaviviridae
-     26 / 0    retroviridae
+     40 / 5    flaviviridae
+     40 / 10   stramenopiles
+     30 / 0    retroviridae
      16 / 2    coronaviridae
      13 / 0    picornaviridae
-     10 / 1    thaumarchaeota
-      2 / 0    orthomyxoviridae
+     11 / 1    thaumarchaeota
+      3 / 0    orthomyxoviridae
       1 / 0    viroids
 
 Distribution of Domain field classifications:
 (See ../Readme.md for explanation of Domain field format)
-   1842 Eukaryota+Metazoa
-    454 Eukaryota+Viridiplantae
-    425 Bacteria+Proteobacteria
-    203 Bacteria+Firmicutes
+   1900 Eukaryota+Metazoa
+    471 Eukaryota+Viridiplantae
+    430 Bacteria+Proteobacteria
+    207 Bacteria+Firmicutes
     107 Eukaryota+Fungi
-     99 Eukaryota
+    100 Eukaryota
      89 Eukaryota+Alveolata
-     80 Bacteria+Proteobacteria/Mixed
-     72 Bacteria
-     62 Bacteria+Actinobacteria
+     82 Bacteria+Proteobacteria/Mixed
+     78 Bacteria
+     63 Bacteria+Actinobacteria
      55 Archaea+Euryarchaeota
-     53 Viruses
+     55 Viruses
      41 unclassified sequences/No Data
      40 Viruses+Herpesviridae
      33 Bacteria+Firmicutes/Mixed
      32 Bacteria+Bacteroidetes
-     31 Bacteria+Proteobacteria/Bacteria
+     32 Bacteria+Proteobacteria/Bacteria
      25 Bacteria+Cyanobacteria
      21 Archaea+Crenarchaeota
      20 Viruses/Mixed
+     19 Bacteria/Mixed
      19 Eukaryota+Amoebozoa
-     18 Bacteria/Mixed
      17 unclassified sequences/Bacteria+Firmicutes
-     16 Eukaryota+Metazoa/No Data
      16 Eukaryota+Viridiplantae/No Data
      16 unclassified sequences/Mixed
+     15 Eukaryota+Metazoa/No Data
      15 unclassified sequences/Bacteria
      14 Viruses+Flaviviridae
+     14 unclassified sequences/Viruses
      13 Bacteria+Firmicutes/Bacteria
-     13 Eukaryota+Viridiplantae/Eukaryota
+     13 Eukaryota+Metazoa/Eukaryota
+     13 Mixed
      13 Viruses+Coronaviridae
-     13 unclassified sequences/Viruses
-     12 Eukaryota+Metazoa/Eukaryota
-     11 Mixed
+     12 Eukaryota+Viridiplantae/Eukaryota
+     12 Viruses+Retroviridae
      11 Viruses+Flaviviridae/No Data
-     11 Viruses+Retroviridae
      11 Viruses/No Data
       9 Archaea
       9 unclassified sequences/Bacteria+Proteobacteria
       8 Bacteria+Proteobacteria/No Data
       7 Bacteria+Cyanobacteria/Mixed
       7 Eukaryota+Fungi/Eukaryota
+      7 Viruses+Flaviviridae/Mixed
       7 Viruses+Herpesviridae/Mixed
       7 Viruses+Picornaviridae
+      7 Viruses+Retroviridae/Eukaryota+Metazoa
       6 Archaea+Euryarchaeota/Mixed
       6 Bacteria+Firmicutes/No Data
-      6 Bacteria/Bacteria+Proteobacteria
       6 Bacteria/No Data
-      6 Viruses+Retroviridae/Eukaryota+Metazoa
       6 Viruses+Retroviridae/Mixed
       5 Archaea/Mixed
       5 Bacteria+Firmicutes/Viruses
       5 Bacteria/Bacteria+Firmicutes
+      5 Bacteria/Bacteria+Proteobacteria
+      5 Mixed/Eukaryota+Metazoa
       4 Archaea+Euryarchaeota/No Data
       4 Eukaryota+Stramenopiles
       4 Mixed/Bacteria
       4 Mixed/Bacteria+Proteobacteria
-      4 Viruses+Flaviviridae/Mixed
+      4 Mixed/No Data
       3 Bacteria+Actinobacteria/Mixed
       3 Eukaryota/Eukaryota+Metazoa
       3 Eukaryota/Eukaryota+Viridiplantae
       3 Mixed/Eukaryota
-      3 Mixed/Eukaryota+Metazoa
-      3 Mixed/No Data
+      3 Mixed/Viruses
       3 Viruses+Picornaviridae/Mixed
       2 Archaea+Crenarchaeota/Mixed
       2 Bacteria+Bacteroidetes/Bacteria
@@ -105,7 +106,6 @@ Distribution of Domain field classifications:
       2 Bacteria/Bacteria+Bacteroidetes
       2 Eukaryota+Amoebozoa/No Data
       2 Eukaryota+Viridiplantae/Eukaryota+Metazoa
-      2 Mixed/Viruses
       2 Viruses+Coronaviridae/Mixed
       2 Viruses+Flaviviridae/Viruses
       2 Viruses+Picornaviridae/No Data
@@ -122,6 +122,7 @@ Distribution of Domain field classifications:
       1 Bacteria+Bacteroidetes/Mixed
       1 Bacteria+Firmicutes/Eukaryota+Metazoa
       1 Eukaryota+Alveolata/Eukaryota
+      1 Eukaryota+Fungi/No Data
       1 Eukaryota+Metazoa/Eukaryota+Viridiplantae
       1 Eukaryota+Stramenopiles/Eukaryota
       1 Eukaryota+Viridiplantae/Mixed

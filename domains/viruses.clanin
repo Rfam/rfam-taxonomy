@@ -6,7 +6,9 @@ CL00104 AHBV_epsilon HBV_epsilon
 CL00116 aCoV-5UTR bCoV-5UTR dCoV-5UTR gCoV-5UTR Sarbecovirus-5UTR
 CL00117 aCoV-3UTR bCoV-3UTR Corona_pk3 dCoV-3UTR gCoV-3UTR s2m Sarbecovirus-3UTR
 CL00128 C4 c4-a1b1
-CL00129 cHP DENV_SLA Flavivirus-5UTR
+CL00129 cHP DENV_SLA Flavivirus-5UTR Flavivirus_DCS-PK
 CL00131 Flavi_ISFV_repeat_Ra Flavi_ISFV_repeat_Ra_Rb Flavi_ISFV_repeat_Rb
 CL00141 mir-H20 mir-H7
 CL00151 Pestivirus-3UTR-SLIV-SLII-BVDV-1 Pestivirus-3UTR-SLIV-SLIII-SLII-CSFV
+CL00156 Flavi_ISFV_xrRNA Flavi_NKV_xrRNA Flavi_TBFV_xrRNA Flavi_xrRNA Flavi_xrRNA_1a Flavi_xrRNA_1b Flavi_xrRNA_2
+CL00159 IRES_Aparavirus IRES_Cripavirus

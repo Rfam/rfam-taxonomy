@@ -1,6 +1,6 @@
 CL00001 tmRNA tRNA tRNA-Sec
 CL00002 RNaseP_bact_a RNase_MRP
-CL00003 Bacteria_small_SRP Metazoa_SRP Plant_SRP Protozoa_SRP
+CL00003 Bacteria_small_SRP Plant_SRP Protozoa_SRP
 CL00005 U1 U11
 CL00006 U12 U2
 CL00009 U6 U6atac
@@ -21,4 +21,5 @@ CL00145 MIR1520 MIR4372
 CL00150 MIR162_1 MIR162_2
 CL00152 Plastid-psbJ-1 Plastid-psbJ-2 Plastid-psbJ-3 Plastid-psbJ-4 Plastid-psbJ-5
 CL00153 Plastid-psbA-1 Plastid-psbA-2 Plastid-psbA-3 Plastid-psbA-4
+CL00154 Plastid-ccsA-ndhD-1 Plastid-ccsA-ndhD-2
 CL00155 Plastid-ndhA-ndhB-1 Plastid-ndhA-ndhB-2 Plastid-ndhA-ndhB-3

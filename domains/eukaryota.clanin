@@ -1,5 +1,5 @@
 CL00001 mt-tmRNA tmRNA tRNA tRNA-Sec
-CL00002 RNaseP_bact_a RNaseP_bact_b RNaseP_nuc RNase_MRP RNase_P
+CL00002 Gl_RNase_MRP Kineto_MRP RNaseP_bact_a RNaseP_bact_b RNaseP_nuc RNase_MRP RNase_P
 CL00003 Bacteria_small_SRP Dictyostelium_SRP Fungi_SRP Metazoa_SRP Plant_SRP Protozoa_SRP
 CL00004 Sacc_telomerase Telomerase-cil Telomerase-vert Telomerase_Asco
 CL00005 Gl_U1 U1 U11 U1_yeast
@@ -91,6 +91,7 @@ CL00096 mir-290 mir-302 miR-430 mir-515
 CL00098 MIR169_2 MIR169_3 MIR169_5 MIR169_6 MIR169_7 MIR169_8
 CL00099 MIR171_1 MIR171_2
 CL00100 ACEA_U3 Fungi_U3 Plant_U3 U3
+CL00102 group-II-D1D4-7 Intron_gpII
 CL00103 SNORD11 SNORD11B
 CL00110 mir-19 mir-363
 CL00111 SSU_rRNA_bacteria SSU_rRNA_eukarya SSU_rRNA_microsporidia SSU_trypano_mito
@@ -115,4 +116,5 @@ CL00149 mir-1197 mir-154 mir-329 mir-3578 mir-368 mir-379 mir-485 mir-889
 CL00150 MIR162_1 MIR162_2
 CL00152 Plastid-psbJ-1 Plastid-psbJ-2 Plastid-psbJ-3 Plastid-psbJ-4 Plastid-psbJ-5
 CL00153 Plastid-psbA-1 Plastid-psbA-2 Plastid-psbA-3 Plastid-psbA-4
+CL00154 Plastid-ccsA-ndhD-1 Plastid-ccsA-ndhD-2
 CL00155 Plastid-ndhA-ndhB-1 Plastid-ndhA-ndhB-2 Plastid-ndhA-ndhB-3

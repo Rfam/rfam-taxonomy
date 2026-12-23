@@ -231,6 +231,12 @@ GROUP_INCLUDE = {
 GROUP_EXCLUDE = {
     'Eukaryota': [
         'RF04455', # IRES_Aparavirus: viral IRES, no eukaryotic hits; see Fungi and Metazoa
+        # Viral families placed here only by seed sequences with a wrong taxid
+        'RF03536', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF03537', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF03538', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04363', # Flavi_xrRNA_2: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF00375', # HIV_PBS: viral; no hits in this group, in it only through seed sequences with a wrong taxid
     ],
     'Fungi': [
         'RF04455', # IRES_Aparavirus: viral IRES, no fungal hits; its yeast seed sequence is Taura syndrome virus RNA (PDB 8EVT)
@@ -247,6 +253,9 @@ GROUP_EXCLUDE = {
         'RF00013', # 6S: bacterial RNA; its alveolate hits are in Symbiodiniaceae assemblies, likely bacterial contamination
         'RF00133', # SNORD33: its 3 alveolate lineages are all Plasmodium (Laverania), stored under old and new lineage strings
         'RF00560', # SNORA17: its 3 alveolate lineages are 2 genera (Symbiodinium under old and new lineage strings)
+        # Viral families placed here only by seed sequences with a wrong taxid
+        'RF03536', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF03537', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
     ],
     # Plant families with no animal seed sequence, whose animal hits are all within 15 bits of GA.
     # The hits are scattered across unrelated animals; several are in plant-feeding insects (plant
@@ -273,10 +282,44 @@ GROUP_EXCLUDE = {
         'RF04343', # Plastid-psbA-2: plastid cis-regulatory element; animal hits are weak (best 69.9 bits, GA 55.8)
         # Viral family with no animal hits
         'RF04455', # IRES_Aparavirus: its honey bee seed sequence is Israeli acute paralysis virus RNA (PDB 2N8V)
+        # Viral families placed here only by seed sequences with a wrong taxid
+        'RF03536', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF03537', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF03538', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04363', # Flavi_xrRNA_2: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF00375', # HIV_PBS: viral; no hits in this group, in it only through seed sequences with a wrong taxid
     ],
     'Human': [
         'RF00102', # VA: adenovirus RNA; its human seed sequence is from an integrated adenovirus
         'RF00375', # HIV_PBS: HIV-1 RNA; its human seed sequence is from an HIV-1 integration site
+    ],
+    'Archaea': [
+        # Viral families placed here only by seed sequences with a wrong taxid
+        'RF03545', # flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04361', # Flavi_xrRNA_1a: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+    ],
+    'Bacteria': [
+        # Viral families placed here only by seed sequences with a wrong taxid
+        'RF03536', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF03537', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF03538', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04361', # Flavi_xrRNA_1a: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04362', # Flavi_xrRNA_1b: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04363', # Flavi_xrRNA_2: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+    ],
+    'Proteobacteria': [
+        # Viral families placed here only by seed sequences with a wrong taxid
+        'RF03536', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF03537', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF03538', # tick-borne flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04361', # Flavi_xrRNA_1a: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04362', # Flavi_xrRNA_1b: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04363', # Flavi_xrRNA_2: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+    ],
+    'Orthomyxoviridae': [
+        # Viral families placed here only by seed sequences with a wrong taxid
+        'RF03545', # flavivirus RNA: viral; no hits in this group, in it only through seed sequences with a wrong taxid
+        'RF04362', # Flavi_xrRNA_1b: viral; no hits in this group, in it only through seed sequences with a wrong taxid
     ],
 }
 

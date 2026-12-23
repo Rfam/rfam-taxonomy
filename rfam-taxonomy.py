@@ -229,11 +229,18 @@ GROUP_INCLUDE = {
 }
 # Families never included in a group file (checked last, overrides every other rule)
 GROUP_EXCLUDE = {
+    'Eukaryota': [
+        'RF04455', # IRES_Aparavirus: viral IRES, no eukaryotic hits; see Fungi and Metazoa
+    ],
+    'Fungi': [
+        'RF04455', # IRES_Aparavirus: viral IRES, no fungal hits; its yeast seed sequence is Taura syndrome virus RNA (PDB 8EVT)
+    ],
     'Viridiplantae': [
         'RF00254', # mir-16: animal miRNA; plant hits are weak (best E-value 9e-5), near the GA threshold
         'RF02253', # IRE_II: animal iron-response element; plant hits are weak (best 36.4 bits, GA 30.0)
         'RF00103', # mir-1: animal miRNA; plant hits are weak (best 50.4 bits, GA 45.6)
         'RF00066', # U7: animal U7 snRNA; plant hits are weak (best 38.4 bits, GA 34.0)
+        'RF04397', # mir-5847: nematode miRNA; plant hits are weak (best 63.1 bits, GA 58.0)
     ],
     'Alveolata': [
         'RF00254', # mir-16: animal miRNA; alveolate hits are weak (best E-value 0.02), near the GA threshold
@@ -264,6 +271,8 @@ GROUP_EXCLUDE = {
         'RF04241', # mir-5014: plant miRNA; animal hits are weak (best 102.7 bits, GA 101.0)
         'RF04244', # MIR169_6: plant miRNA; animal hits are weak (best 62.7 bits, GA 54.0)
         'RF04343', # Plastid-psbA-2: plastid cis-regulatory element; animal hits are weak (best 69.9 bits, GA 55.8)
+        # Viral family with no animal hits
+        'RF04455', # IRES_Aparavirus: its honey bee seed sequence is Israeli acute paralysis virus RNA (PDB 2N8V)
     ],
     'Human': [
         'RF00102', # VA: adenovirus RNA; its human seed sequence is from an integrated adenovirus
